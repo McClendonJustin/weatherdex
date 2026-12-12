@@ -1,0 +1,126 @@
+As an unauthenticated user, when I visit the homepage, I expect:
+  - A warm user interface that helps me understand what the site offers
+  - The ability to Register for an account
+  - The ability to search for Pokemon and see more information about each
+  - The ability to view the latest expeditions
+    - This could include:
+    - Trainer Name (a.k.a GamerTag)
+    - Destination of expedition
+    - Weather at Time/Location of expedition
+    - Team suggested (or planned)
+
+As an unauthenticated user, when I visit a Pokemon's detail page, I expect:
+  - To see an overview of that Pokemon
+    - Name
+    - Type
+    - Description
+    - Available Fast and Charged moves
+
+As an unauthenticated user, when I click Sign-In / Sign-Up, I expect:
+  - A screen that allows me to Sign-Up with:
+    - My Email
+    - A Desired Trainer Name
+    - A Password
+    - Password Confirmation
+
+As an unauthenticated user, when I click Sign-In / Sign-Up, I expect:
+  - A screen that allows me to Sign-In with:
+    - My Trainer Name
+    - My Password
+
+As an authenticated user, when I visit the homepage, I expect:
+  - A warm user interface that showcases my upcoming expeditions
+  - A showcase of my last couple expeditions
+  - A search tool for looking up a Pokemon
+  - A search tool for looking up a Trainer
+  - A showcase of the last couple expeditions overall (other trainers included)
+  - A selection of other pages available to me:
+    - Profile
+    - Roster
+    - Expeditions
+    - Trainers
+
+As an authenticated user, when I visit the Profile page, I expect:
+  - To see an overview page with:
+    - Associated Email
+    - Trainer Name
+    - The ability to reset my Password
+    - The ability to delete my profile
+
+As an authenticated user, when I visit a Pokemon's detail page, I expect:
+  - To see an overview of that Pokemon
+    - Name
+    - Type
+    - Description
+  - The ability to select a Fast Move and a Charged Move
+  - The ability to add that pokemon to my Roster
+
+As an authenticated user, when I visit the Roster page, I expect:
+  - To see an overview page with:
+    - A selection of options like:
+    - Manage my Roster
+      - View all Pokemon on my Roster
+      - Navigate to a Pokemon's Detail Page, and select a new Fast or Charged Move and update its moves in my Roster
+      - Delete a Pokemon from my Roster (Traded away maybe?)
+    - Favorite Teams
+
+As an authenticated user, when I visit another Trainers page, I expect:
+  - to see an overview page with:
+    - Their Roster
+    - Their Favorite Teams
+
+As an authenticated user, when I visit the Expedition page, I expect:
+  - to see an overview page that:
+    - Displays any upcoming planned Expeditions
+    - Displays the most recent few expeditions
+    - An option to create a new expedition
+    - An option to view details for any planned expeditions
+    - An option to delete an expedition from my history
+
+As an authenticated user, when I choose to create an Expedition, I expect:
+  - to see an overview page that:
+    - Enables me to populate the data for my Expedition:
+    - Planned Time
+    - Planned Location
+    - A button to save my Expedition
+      - To be taken to the Expedition Details page for my new Expedition
+
+As an authenticated user, when I visit an Expedition's Details page, I expect:
+  - to see an overview that page offers:
+    - Planned Time
+    - Planned Location
+    - Weather conditions at above criteria
+    - A recommended Team based on my Roster
+      - This team should pull from my Favorite Teams if one is applicable
+      - The ability to generate a new Team (based on my roster)
+      - This team should be built utilizing the Weather Boost available from the Weather conditions
+    - I should be able to manually swap Pokemon on this team
+    - I should be able to save the current Expedition team to my Favorite Teams, with an optional Team Name
+    - I should be able to update the Time or Location
+      - The weather conditions should refresh if either change
+      - I should be prompted if I wish to receive a new team recommendation based on new weather conditions
+    - I should be able to delete the Expedition from this screen as well as the Expedition overview page
+
+Notes:
+  - An Expedition's recommended Team for newer users should:
+    - Show available Pokemon if Roster count <= 6
+      - A notice to add additional pokemon to receive a full team recommendation
+    - Show Weather Boosted Pokemon followed by any of (not greater than 6 total)
+      available pokemon from the Roster if Weather Boosted pokemon is < 6
+  - Open-Meteo API restricts forecast window, users should not be able to schedule Expeditions in the past
+    or more than 7 days out.
+  - A pokemon deleted from the Roster will be deleted from any Favorite Teams
+    - Incomplete Favorite Teams will not be recommended during Expedition creation
+  - When navigating to the Pokemon Details page from the Roster:
+    - Display pokemon details related to that Roster Pokemon, and any changes as updates to that pokemon, not a new entry
+  - Pokemon Go Moves List : https://pokemon.gameinfo.io/en/moves#fast-attacks
+  - Pokemon Go Weather Boost : https://pogoweather.com/weather-boost-guide
+  - Pokemon.com Image Assets : https://assets.pokemon.com/assets/cms2/img/pokedex/full/<id>.png
+  - Pokemon.com Image Assets : https://assets.pokemon.com/assets/cms2/img/pokedex/detail/<id>.png
+  - Pokemon Details : https://pokeapi.co/v2/pokemon-species/{id}/ : flavor_text_entries
+
+
+  22 DEC - Deadline
+  21 DEC - RECORDING
+  18TH - Application Completed
+  11TH - Backend to include 3rd Party APIs

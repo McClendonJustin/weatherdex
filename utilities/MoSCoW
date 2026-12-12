@@ -1,0 +1,49 @@
+- Must Have:
+    - Authentication
+        - Register, Login, Logout
+        - Update Profile (Email, Trainer Name, Password)
+    - CRUD Resources
+        - Roster Pokemon (Add, Remove, Update Moves)
+        - Expeditions (Create, Read, Update, Delete)
+    - Pokemon Search
+        - Details Page (Name, Type, Description, Moves)
+    - External APIs
+        - PokeAPI Integration
+        - Open-Meteo Integration
+        - Redis caching for API responses
+    - Team Recommendation System
+        - Weather Boosted Team Generation
+        - Roster Based Team Selection
+        - Handling Incomplete Rosters
+    - Expedition Rules
+        - Prevent past dates
+        - Prevent > 7 days ahead
+        - Weather refresh on update
+    - Infrastructure Requirements
+        - Docker Compose
+        - PostgreSQL
+        - Redis
+        - Nginx
+        - Gunicorn
+        - AWS Deployment
+        - HTTP/S
+        - RESTful API Design
+        - Claude Code Configurations
+
+- Should Have:
+    - View Other Trainers
+    - Trainer Search
+    - Homepage feed of Upcoming / Recent Expeditions
+    - Homepage feed of site-wide Recent Expeditions
+    - Favorite Teams management (view/edit/delete)
+
+- Could Have:
+    - Save expedition teams as a favorite
+    - Optional team naming
+    - Manual Team swapping UI polish
+    - Additional Homepage UI enhancements
+    - More advanced Roster Management Tools
+    - More detailed Pokemon data (IVs, CPs)
+
+- Won't Have:
+    - Pokemon Go Integration
