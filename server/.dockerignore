@@ -1,0 +1,34 @@
+# Files that must NOT be copied into the Docker image by "COPY . .".
+# The build context is this server/ folder.
+
+# Secrets: docker compose supplies these at run time (env_file), so they are never baked into the image.
+.env
+.env.*
+example.env
+
+# Python environments and caches (the image installs its own packages from requirements.txt)
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Version control, editor and local files
+.git
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.sqlite3
+
+# Generated at deploy time by collectstatic inside the container
+staticfiles/
+
+# Docker's own files are not needed inside the image
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose.prod.yml
+nginx/

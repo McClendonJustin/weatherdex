@@ -1,46 +1,29 @@
 from django.db import models
+from pokemon_app.models import Pokemon, PokemonType
 from users_app.models import User
 
 # Create your models here.
 
-class MoveType(models.TextChoices):
-    FIRE = "fire", "Fire"
-    GRASS = "grass", "Grass"
-    GROUND = "ground", "Ground"
-    NORMAL = "normal", "Normal"
-    ROCK = "rock", "Rock"
-    FAIRY = "fairy", "Fairy"
-    FIGHTING = "fighting", "Fighting"
-    POISON = "poison", "Poison"
-    WATER = "water", "Water"
-    ELECTRIC = "electric", "Electric"
-    BUG = "bug", "Bug"
-    ICE = "ice", "Ice"
-    STEEL = "steel", "Steel"
-    DRAGON = "dragon", "Dragon"
-    FLYING = "flying", "Flying"
-    PSYCHIC = "psychic", "Psychic"
-    DARK = "dark", "Dark"
-    GHOST = "ghost", "Ghost"
-
 class Roster(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="rosters")
-    pokedex_id = models.IntegerField() # max_length = 4
+    # Which Pokémon this entry is. The column holds the national Pokédex number; PROTECT means a
+    # Pokémon that someone has on a roster can't be deleted from the Pokémon table.
+    pokemon = models.ForeignKey(Pokemon, on_delete=models.PROTECT, related_name="roster_entries")
     move_fast_type = models.CharField(
         max_length=20,
-        choices=MoveType.choices,
+        choices=PokemonType.choices,
         null=True,
         blank=True,
     )
     move_charged_type = models.CharField(
         max_length=20,
-        choices=MoveType.choices,
+        choices=PokemonType.choices,
         null=True,
         blank=True,
     )
     
     def __str__(self):
-        return f"Roster __str__: User: {self.user}, Pokedex_ID: {self.pokedex_id}, Fast: {self.move_fast_type}, Charged: {self.move_charged_type}"
+        return f"Roster __str__: User: {self.user}, Pokedex_ID: {self.pokemon_id}, Fast: {self.move_fast_type}, Charged: {self.move_charged_type}"
 
 """
 # rosters

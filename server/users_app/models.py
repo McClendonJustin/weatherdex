@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models.functions import Lower
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseUserManager
 from rest_framework.authtoken.models import Token
 import re
@@ -11,8 +12,10 @@ TRAINER_NAME_PATTERN = re.compile(r"[A-Za-z0-9_-]+")
 
 def normalize_trainer_name(value):
     if not value:
-        return value
-    normalized = value.strip()
+        return None
+    normalized = str(value).strip()
+    if not normalized:
+        return None
     if len(normalized) < 5:
         raise ValidationError("Trainer name must be at least 5 characters long.")
     if not TRAINER_NAME_PATTERN.fullmatch(normalized):
@@ -25,7 +28,9 @@ class UserManager(BaseUserManager):
             raise ValueError('Email is required')
         # if not trainer_name:
         #     raise ValueError('Trainer Name is required')
-        email = self.normalize_email(email)
+        # Emails are stored entirely in lowercase so "Ash@Mail.com" and "ash@mail.com" are the
+        # same account. (normalize_email alone only lowercases the part after the "@".)
+        email = self.normalize_email(email).lower()
         user = self.model(email = email, **extra_fields)
         user.set_password(password)
         user.save(using=self._db)
@@ -60,7 +65,19 @@ class User(AbstractBaseUser, PermissionsMixin):
     REQUIRED_FIELDS = []
     
     objects = UserManager()
-    
+
+    # A database-level rule that no two users can have trainer names that differ only by
+    # letter case ("Ash123" vs "ash123"). The name is still stored as typed so it can be
+    # displayed as the trainer wrote it; the rule compares the lowercase versions. The
+    # serializers in serializers.py check the same thing first, to give a friendly 400 error.
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                Lower("trainer_name"),
+                name="unique_trainer_name_ignore_case",
+            ),
+        ]
+
     def __str__(self):
         return f"User __str__: {self.email}"
         # return f'Email: {self.email}, Trainer Name: {self.trainer_name}'

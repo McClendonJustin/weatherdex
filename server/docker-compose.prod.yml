@@ -1,0 +1,73 @@
+# Production stack (used on the AWS server; can also be tested locally).
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Differences from docker-compose.yml (development):
+#   - Nginx is the only service reachable from outside (port 80); the database, Redis and
+#     the backend publish no ports.
+#   - The backend runs Gunicorn (entrypoint.sh) from the code baked into the image, with no
+#     source folder mounted, and DEBUG forced off.
+#   - Every service restarts on its own after a crash or a server reboot.
+name: pokeplanner-prod
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Cache only: starts empty, keeps nothing on disk, capped at 128 MB.
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: .
+    restart: unless-stopped
+    # `expose` only opens port 8000 to the other containers (Nginx); nothing is published.
+    expose:
+      - "8000"
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/1}
+      # Overrides whatever DEBUG says in .env, so production can't run with debugging on.
+      DEBUG: "False"
+    volumes:
+      # entrypoint.sh's collectstatic writes here; Nginx reads the same volume.
+      - static_files:/app/staticfiles
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      # Later, for HTTPS (see nginx/default.conf): - "443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - static_files:/var/www/static:ro
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  static_files:

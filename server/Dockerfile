@@ -12,10 +12,7 @@ COPY . .
 
 EXPOSE 8000
 
-# RUN python manage.py collectstatic --noinput
-
-# Django Server
-CMD [ "python", "manage.py", "runserver", "0.0.0.0:8000" ]
-
-# Later for Gunicorn
-# CMD ["sh", "-c", "python manage.py migrate && gunicorn ecom_proj.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 2"]
+# Production start: entrypoint.sh runs migrate and collectstatic, then Gunicorn.
+# docker-compose.yml (development) overrides this with Django's runserver, so the image
+# is production by default and nobody serves real traffic with runserver by accident.
+CMD ["sh", "entrypoint.sh"]

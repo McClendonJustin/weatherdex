@@ -4,21 +4,26 @@ from roster_app.models import Roster
 
 # Create your models here.
 
-class TeamType(models.TextChoices):
-    FAVORITE = "favorite", "Favorite"
+# Remove for Boolean Implementation vvv
+# class TeamType(models.TextChoices):
+#     FAVORITE = "favorite", "Favorite"
+#     NONE = "", "None"
 
 class Team(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="teams")
-    team_name = models.CharField(max_length=50)
-    team_type = models.CharField(
-        max_length=20,
-        choices=TeamType.choices,
-        default=TeamType.FAVORITE,
-        blank=True,
-    )
+    # blank=True vvv
+    team_name = models.CharField(max_length=50, blank=True)
+    # Change to Boolean!!! vvv
+    # team_type = models.CharField(
+    #     max_length=20,
+    #     choices=TeamType.choices,
+    #     default=TeamType.NONE,
+    #     blank=True,
+    # )
+    is_favorite = models.BooleanField(default=False)
     
     def __str__(self):
-        return f"Team __str__: User: {self.user}, Team Name: {self.team_name}, Team Type: {self.team_type}"
+        return f"Team __str__: User: {self.user}, Team Name: {self.team_name}, Favorited: {self.is_favorite}"
 
 class TeamMember(models.Model):
     team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="members")
@@ -52,7 +57,7 @@ class TeamMember(models.Model):
 | id | bigint | NOT NULL |  | PK |  |  |
 | user_id | bigint | NOT NULL |  | FK | users.id |  |
 | team_name | varchar | NOT NULL |  |  |  |  |
-| team_type | varchar | NOT NULL |  |  |  |  |
+| if_favorite | boolean | NOT NULL | False |  |  |  |
 
 ## Relationships
 

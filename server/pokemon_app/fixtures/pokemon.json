@@ -1,0 +1,1663 @@
+[
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 1,
+  "fields": {
+    "name": "Bulbasaur",
+    "genus": "Seed Pokémon",
+    "type_primary": "grass",
+    "type_secondary": "poison",
+    "description": "A strange seed was planted on its back at birth. The plant sprouts and grows with this Pokémon."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 2,
+  "fields": {
+    "name": "Ivysaur",
+    "genus": "Seed Pokémon",
+    "type_primary": "grass",
+    "type_secondary": "poison",
+    "description": "There is a plant bulb on its back. When it absorbs nutrients, the bulb is said to blossom into a large flower."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 3,
+  "fields": {
+    "name": "Venusaur",
+    "genus": "Seed Pokémon",
+    "type_primary": "grass",
+    "type_secondary": "poison",
+    "description": "After a rainy day, the flower on its back smells stronger. The scent attracts other Pokémon."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 4,
+  "fields": {
+    "name": "Charmander",
+    "genus": "Lizard Pokémon",
+    "type_primary": "fire",
+    "type_secondary": null,
+    "description": "The flame on its tail indicates Charmander’s life force. If it is healthy, the flame burns brightly."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 5,
+  "fields": {
+    "name": "Charmeleon",
+    "genus": "Flame Pokémon",
+    "type_primary": "fire",
+    "type_secondary": null,
+    "description": "It lashes about with its tail to knock down its foe. It then tears up the fallen opponent with sharp claws."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 6,
+  "fields": {
+    "name": "Charizard",
+    "genus": "Flame Pokémon",
+    "type_primary": "fire",
+    "type_secondary": "flying",
+    "description": "Its wings can carry this Pokémon close to an altitude of 4,600 feet. It blows out fire at very high temperatures."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 7,
+  "fields": {
+    "name": "Squirtle",
+    "genus": "Tiny Turtle Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "It hides in its shell to protect itself, then strikes back with spouts of water at every opportunity."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 8,
+  "fields": {
+    "name": "Wartortle",
+    "genus": "Turtle Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "When tapped on its head, this Pokémon will pull it in, but its tail will still stick out a little bit."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 9,
+  "fields": {
+    "name": "Blastoise",
+    "genus": "Shellfish Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "It crushes its foe under its heavy body to cause fainting. In a pinch, it will withdraw inside its shell."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 10,
+  "fields": {
+    "name": "Caterpie",
+    "genus": "Worm Pokémon",
+    "type_primary": "bug",
+    "type_secondary": null,
+    "description": "It releases a stench from its red antennae to repel enemies. It grows by molting repeatedly."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 11,
+  "fields": {
+    "name": "Metapod",
+    "genus": "Cocoon Pokémon",
+    "type_primary": "bug",
+    "type_secondary": null,
+    "description": "A steel-hard shell protects its tender body. The Pokémon quietly endures hardships while awaiting evolution."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 12,
+  "fields": {
+    "name": "Butterfree",
+    "genus": "Butterfly Pokémon",
+    "type_primary": "bug",
+    "type_secondary": "flying",
+    "description": "It loves the nectar of flowers and can locate flower patches that have even tiny amounts of pollen."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 13,
+  "fields": {
+    "name": "Weedle",
+    "genus": "Hairy Bug Pokémon",
+    "type_primary": "bug",
+    "type_secondary": "poison",
+    "description": "Often found in forests and grasslands. It has a sharp, toxic barb of around two inches on top of its head."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 14,
+  "fields": {
+    "name": "Kakuna",
+    "genus": "Cocoon Pokémon",
+    "type_primary": "bug",
+    "type_secondary": "poison",
+    "description": "Almost incapable of moving, this Pokémon can only harden its shell to protect itself when it is in danger."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 15,
+  "fields": {
+    "name": "Beedrill",
+    "genus": "Poison Bee Pokémon",
+    "type_primary": "bug",
+    "type_secondary": "poison",
+    "description": "They may appear in a swarm. Beedrill flies at violent speeds, all the while stabbing with the toxic stinger on its rear."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 16,
+  "fields": {
+    "name": "Pidgey",
+    "genus": "Tiny Bird Pokémon",
+    "type_primary": "normal",
+    "type_secondary": "flying",
+    "description": "It is docile and prefers to avoid conflict. If disturbed, however, it can ferociously strike back."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 17,
+  "fields": {
+    "name": "Pidgeotto",
+    "genus": "Bird Pokémon",
+    "type_primary": "normal",
+    "type_secondary": "flying",
+    "description": "This Pokémon has a sprawling territory and will fiercely peck at any intruder."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 18,
+  "fields": {
+    "name": "Pidgeot",
+    "genus": "Bird Pokémon",
+    "type_primary": "normal",
+    "type_secondary": "flying",
+    "description": "It flies over water as it hunts, skimming along the surface to catch Magikarp and other such prey."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 19,
+  "fields": {
+    "name": "Rattata",
+    "genus": "Mouse Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "It’s cautious in the extreme, and its hardy vitality lets it live in any kind of environment."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 20,
+  "fields": {
+    "name": "Raticate",
+    "genus": "Mouse Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "It whittles down its constantly growing fangs by gnawing on hard things. It can chew apart cinder block walls."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 21,
+  "fields": {
+    "name": "Spearow",
+    "genus": "Tiny Bird Pokémon",
+    "type_primary": "normal",
+    "type_secondary": "flying",
+    "description": "It flaps its small wings busily to fly. Using its beak, it searches in grass for prey."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 22,
+  "fields": {
+    "name": "Fearow",
+    "genus": "Beak Pokémon",
+    "type_primary": "normal",
+    "type_secondary": "flying",
+    "description": "It has the stamina to fly all day on its broad wings. It fights by using its sharp beak."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 23,
+  "fields": {
+    "name": "Ekans",
+    "genus": "Snake Pokémon",
+    "type_primary": "poison",
+    "type_secondary": null,
+    "description": "As it matures, it grows longer. At night, it wraps its long body around tree branches to rest."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 24,
+  "fields": {
+    "name": "Arbok",
+    "genus": "Cobra Pokémon",
+    "type_primary": "poison",
+    "type_secondary": null,
+    "description": "To intimidate foes, it spreads its chest wide and makes eerie sounds by expelling air from its mouth."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 25,
+  "fields": {
+    "name": "Pikachu",
+    "genus": "Mouse Pokémon",
+    "type_primary": "electric",
+    "type_secondary": null,
+    "description": "It has small electric sacs on both its cheeks. When in a tough spot, this Pokémon discharges electricity."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 26,
+  "fields": {
+    "name": "Raichu",
+    "genus": "Mouse Pokémon",
+    "type_primary": "electric",
+    "type_secondary": null,
+    "description": "When its electricity builds, its muscles are stimulated, and it becomes more aggressive than usual."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 27,
+  "fields": {
+    "name": "Sandshrew",
+    "genus": "Mouse Pokémon",
+    "type_primary": "ground",
+    "type_secondary": null,
+    "description": "No matter how high a place it falls from, this Pokémon can save itself by rolling into a ball and bouncing."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 28,
+  "fields": {
+    "name": "Sandslash",
+    "genus": "Mouse Pokémon",
+    "type_primary": "ground",
+    "type_secondary": null,
+    "description": "The spikes on its body are made up of its hardened hide. It rolls up and attacks foes with its spikes."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 29,
+  "fields": {
+    "name": "Nidoran♀",
+    "genus": "Poison Pin Pokémon",
+    "type_primary": "poison",
+    "type_secondary": null,
+    "description": "While this Pokémon does not prefer to fight, even one drop of the venom it secretes from its barbs can be fatal."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 30,
+  "fields": {
+    "name": "Nidorina",
+    "genus": "Poison Pin Pokémon",
+    "type_primary": "poison",
+    "type_secondary": null,
+    "description": "When it senses danger, it raises all the barbs on its body. These barbs grow more slowly than Nidorino’s."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 31,
+  "fields": {
+    "name": "Nidoqueen",
+    "genus": "Drill Pokémon",
+    "type_primary": "poison",
+    "type_secondary": "ground",
+    "description": "Its entire body is armored with hard scales. It will protect the young in its burrow with its life."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 32,
+  "fields": {
+    "name": "Nidoran♂",
+    "genus": "Poison Pin Pokémon",
+    "type_primary": "poison",
+    "type_secondary": null,
+    "description": "It scans its surroundings by raising its ears out of the grass. Its toxic horn is for protection."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 33,
+  "fields": {
+    "name": "Nidorino",
+    "genus": "Poison Pin Pokémon",
+    "type_primary": "poison",
+    "type_secondary": null,
+    "description": "It has a violent disposition and stabs foes with its horn, which oozes venom upon impact."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 34,
+  "fields": {
+    "name": "Nidoking",
+    "genus": "Drill Pokémon",
+    "type_primary": "poison",
+    "type_secondary": "ground",
+    "description": "One swing of its mighty tail can snap a telephone pole as if it were a matchstick."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 35,
+  "fields": {
+    "name": "Clefairy",
+    "genus": "Fairy Pokémon",
+    "type_primary": "fairy",
+    "type_secondary": null,
+    "description": "The moonlight that it stores in the wings on its back apparently gives it the ability to float in midair."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 36,
+  "fields": {
+    "name": "Clefable",
+    "genus": "Fairy Pokémon",
+    "type_primary": "fairy",
+    "type_secondary": null,
+    "description": "A timid fairy Pokémon that is rarely seen, it will run and hide the moment it senses people."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 37,
+  "fields": {
+    "name": "Vulpix",
+    "genus": "Fox Pokémon",
+    "type_primary": "fire",
+    "type_secondary": null,
+    "description": "As its body grows larger, its six warm tails become more beautiful, with a more luxurious coat of fur."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 38,
+  "fields": {
+    "name": "Ninetales",
+    "genus": "Fox Pokémon",
+    "type_primary": "fire",
+    "type_secondary": null,
+    "description": "It has nine long tails and fur that gleams gold. It is said to live for 1,000 years."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 39,
+  "fields": {
+    "name": "Jigglypuff",
+    "genus": "Balloon Pokémon",
+    "type_primary": "normal",
+    "type_secondary": "fairy",
+    "description": "If it inflates to sing a lullaby, it can perform longer and cause sure drowsiness in its audience."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 40,
+  "fields": {
+    "name": "Wigglytuff",
+    "genus": "Balloon Pokémon",
+    "type_primary": "normal",
+    "type_secondary": "fairy",
+    "description": "The rich, fluffy fur that covers its body feels so good that anyone who feels it can’t stop touching it."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 41,
+  "fields": {
+    "name": "Zubat",
+    "genus": "Bat Pokémon",
+    "type_primary": "poison",
+    "type_secondary": "flying",
+    "description": "Makes its home in gloomy caves. Atrophied eyes have left this Pokémon blind, so it scans its surroundings via sound waves that it emits from its mouth as it flies."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 42,
+  "fields": {
+    "name": "Golbat",
+    "genus": "Bat Pokémon",
+    "type_primary": "poison",
+    "type_secondary": "flying",
+    "description": "It sinks its sharp fangs into other creatures and slurps up their blood. A closer look at the fangs reveals that they are hollow and akin to straws."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 43,
+  "fields": {
+    "name": "Oddish",
+    "genus": "Weed Pokémon",
+    "type_primary": "grass",
+    "type_secondary": "poison",
+    "description": "When it is woken by moonlight, it wanders about. But during the day, it stays still underground."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 44,
+  "fields": {
+    "name": "Gloom",
+    "genus": "Weed Pokémon",
+    "type_primary": "grass",
+    "type_secondary": "poison",
+    "description": "It secretes a sticky, drool-like nectar. Though sweet, it smells too repulsive to get very close."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 45,
+  "fields": {
+    "name": "Vileplume",
+    "genus": "Flower Pokémon",
+    "type_primary": "grass",
+    "type_secondary": "poison",
+    "description": "It fiendishly scatters allergenic pollen from its petals, which are the largest in the world."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 46,
+  "fields": {
+    "name": "Paras",
+    "genus": "Mushroom Pokémon",
+    "type_primary": "bug",
+    "type_secondary": "grass",
+    "description": "Sometimes seen at the foot of trees in humid forests. The mushrooms on its back—called tochukaso—are not present on infant specimens and instead emerge as Paras matures."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 47,
+  "fields": {
+    "name": "Parasect",
+    "genus": "Mushroom Pokémon",
+    "type_primary": "bug",
+    "type_secondary": "grass",
+    "description": "Mushroom-lacking specimens of this Pokémon lie unmoving in the forest, lending credence to the hypothesis that the large mushroom is in control of Parasect’s actions."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 48,
+  "fields": {
+    "name": "Venonat",
+    "genus": "Insect Pokémon",
+    "type_primary": "bug",
+    "type_secondary": "poison",
+    "description": "Its eyes act as radar, enabling it to be active in darkness. The eyes can also shoot powerful beams."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 49,
+  "fields": {
+    "name": "Venomoth",
+    "genus": "Poison Moth Pokémon",
+    "type_primary": "bug",
+    "type_secondary": "poison",
+    "description": "When it attacks, it flaps its large wings violently to scatter its poisonous powder all around."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 50,
+  "fields": {
+    "name": "Diglett",
+    "genus": "Mole Pokémon",
+    "type_primary": "ground",
+    "type_secondary": null,
+    "description": "Its skin is very thin. If it is exposed to light, its blood heats up, causing it to grow weak."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 51,
+  "fields": {
+    "name": "Dugtrio",
+    "genus": "Mole Pokémon",
+    "type_primary": "ground",
+    "type_secondary": null,
+    "description": "In battle, it digs through the ground and strikes the unsuspecting foe from an unexpected direction."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 52,
+  "fields": {
+    "name": "Meowth",
+    "genus": "Scratch Cat Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "It loves things that sparkle. When it sees a shiny object, the gold coin on its head shines, too."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 53,
+  "fields": {
+    "name": "Persian",
+    "genus": "Classy Cat Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "It has a vicious temperament. Beware if it raises its tail straight up. This is a signal that it is about to pounce and bite."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 54,
+  "fields": {
+    "name": "Psyduck",
+    "genus": "Duck Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "If its chronic headache peaks, it may exhibit odd powers. It seems unable to recall such an episode."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 55,
+  "fields": {
+    "name": "Golduck",
+    "genus": "Duck Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "It swims gracefully along on the quiet, slow- moving rivers and lakes of which it is so fond."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 56,
+  "fields": {
+    "name": "Mankey",
+    "genus": "Pig Monkey Pokémon",
+    "type_primary": "fighting",
+    "type_secondary": null,
+    "description": "It is extremely quick to anger. It could be docile one moment, then thrashing away the next instant."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 57,
+  "fields": {
+    "name": "Primeape",
+    "genus": "Pig Monkey Pokémon",
+    "type_primary": "fighting",
+    "type_secondary": null,
+    "description": "Some researchers theorize that Primeape remains angry even when inside a Poké Ball."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 58,
+  "fields": {
+    "name": "Growlithe",
+    "genus": "Puppy Pokémon",
+    "type_primary": "fire",
+    "type_secondary": null,
+    "description": "It’s very friendly and faithful to people. It will try to repel enemies by barking and biting."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 59,
+  "fields": {
+    "name": "Arcanine",
+    "genus": "Legendary Pokémon",
+    "type_primary": "fire",
+    "type_secondary": null,
+    "description": "Its magnificent bark conveys a sense of majesty. Anyone hearing it can’t help but grovel before it."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 60,
+  "fields": {
+    "name": "Poliwag",
+    "genus": "Tadpole Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "Its legs are newly grown, and it can’t walk very well. It seems to prefer swimming through the water instead."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 61,
+  "fields": {
+    "name": "Poliwhirl",
+    "genus": "Tadpole Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "Its skin is moist all over its body. The skin on its belly spiral also feels smooth."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 62,
+  "fields": {
+    "name": "Poliwrath",
+    "genus": "Tadpole Pokémon",
+    "type_primary": "water",
+    "type_secondary": "fighting",
+    "description": "It can use its well-developed arms and legs to run on the surface of the water for a split second."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 63,
+  "fields": {
+    "name": "Abra",
+    "genus": "Psi Pokémon",
+    "type_primary": "psychic",
+    "type_secondary": null,
+    "description": "It sleeps for 18 hours a day. It uses a variety of extrasensory powers even while asleep."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 64,
+  "fields": {
+    "name": "Kadabra",
+    "genus": "Psi Pokémon",
+    "type_primary": "psychic",
+    "type_secondary": null,
+    "description": "If it uses its abilities, it emits special alpha waves that cause machines to malfunction."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 65,
+  "fields": {
+    "name": "Alakazam",
+    "genus": "Psi Pokémon",
+    "type_primary": "psychic",
+    "type_secondary": null,
+    "description": "Its brain cells multiply continually until it dies. As a result, it remembers everything."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 66,
+  "fields": {
+    "name": "Machop",
+    "genus": "Superpower Pokémon",
+    "type_primary": "fighting",
+    "type_secondary": null,
+    "description": "Its whole body is composed of muscles. Even though it’s the size of a human child, it can hurl 100 grown-ups."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 67,
+  "fields": {
+    "name": "Machoke",
+    "genus": "Superpower Pokémon",
+    "type_primary": "fighting",
+    "type_secondary": null,
+    "description": "It can lift a dump truck with one hand. Using that kind of strength, it helps people do heavy jobs."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 68,
+  "fields": {
+    "name": "Machamp",
+    "genus": "Superpower Pokémon",
+    "type_primary": "fighting",
+    "type_secondary": null,
+    "description": "It uses its four powerful arms to pin the limbs of its foe, then throws the victim over the horizon."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 69,
+  "fields": {
+    "name": "Bellsprout",
+    "genus": "Flower Pokémon",
+    "type_primary": "grass",
+    "type_secondary": "poison",
+    "description": "Even though its body is extremely skinny, it is blindingly fast when catching its prey."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 70,
+  "fields": {
+    "name": "Weepinbell",
+    "genus": "Flycatcher Pokémon",
+    "type_primary": "grass",
+    "type_secondary": "poison",
+    "description": "It spits out Poison Powder to immobilize the enemy and then finishes it with a spray of acid."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 71,
+  "fields": {
+    "name": "Victreebel",
+    "genus": "Flycatcher Pokémon",
+    "type_primary": "grass",
+    "type_secondary": "poison",
+    "description": "Once taken into Victreebel’s body, even the hardest object will be melted into nothing by the Pokémon’s acid."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 72,
+  "fields": {
+    "name": "Tentacool",
+    "genus": "Jellyfish Pokémon",
+    "type_primary": "water",
+    "type_secondary": "poison",
+    "description": "Its eyes are as transparent as crystals. From them, it shoots mysterious beams of light."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 73,
+  "fields": {
+    "name": "Tentacruel",
+    "genus": "Jellyfish Pokémon",
+    "type_primary": "water",
+    "type_secondary": "poison",
+    "description": "In battle, it extends all 80 of its tentacles to entrap its opponent inside a poisonous net."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 74,
+  "fields": {
+    "name": "Geodude",
+    "genus": "Rock Pokémon",
+    "type_primary": "rock",
+    "type_secondary": "ground",
+    "description": "Most people may not notice, but a closer look should reveal that there are many Geodude around."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 75,
+  "fields": {
+    "name": "Graveler",
+    "genus": "Rock Pokémon",
+    "type_primary": "rock",
+    "type_secondary": "ground",
+    "description": "Moss-covered rocks are Graveler’s favorite food. It consumes over a ton of them a day, crunching loudly while it eats."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 76,
+  "fields": {
+    "name": "Golem",
+    "genus": "Megaton Pokémon",
+    "type_primary": "rock",
+    "type_secondary": "ground",
+    "description": "It deliberately blows itself up, then uses this explosive force to jump from mountain to mountain."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 77,
+  "fields": {
+    "name": "Ponyta",
+    "genus": "Fire Horse Pokémon",
+    "type_primary": "fire",
+    "type_secondary": null,
+    "description": "These Pokémon live in herds out in the grassland. Newborn foals lack their fiery manes, which will develop about an hour after birth."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 78,
+  "fields": {
+    "name": "Rapidash",
+    "genus": "Fire Horse Pokémon",
+    "type_primary": "fire",
+    "type_secondary": null,
+    "description": "Fiery mane aglow, Rapidash darts like an arrow across the land. This prodigiously swift creature can traverse the vast region of Hisui in a day and a half."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 79,
+  "fields": {
+    "name": "Slowpoke",
+    "genus": "Dopey Pokémon",
+    "type_primary": "water",
+    "type_secondary": "psychic",
+    "description": "It lazes vacantly near water. If something bites its tail, it won’t even notice for a whole day."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 80,
+  "fields": {
+    "name": "Slowbro",
+    "genus": "Hermit Crab Pokémon",
+    "type_primary": "water",
+    "type_secondary": "psychic",
+    "description": "An attached Shellder won’t let go because of the tasty flavor that oozes out of Slowbro’s tail."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 81,
+  "fields": {
+    "name": "Magnemite",
+    "genus": "Magnet Pokémon",
+    "type_primary": "electric",
+    "type_secondary": "steel",
+    "description": "It moves while constantly hovering. It discharges electromagnetic waves and so on from the units at its sides."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 82,
+  "fields": {
+    "name": "Magneton",
+    "genus": "Magnet Pokémon",
+    "type_primary": "electric",
+    "type_secondary": "steel",
+    "description": "They’re formed by several Magnemite linked together. They frequently appear when sunspots flare up."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 83,
+  "fields": {
+    "name": "Farfetch’d",
+    "genus": "Wild Duck Pokémon",
+    "type_primary": "normal",
+    "type_secondary": "flying",
+    "description": "It can’t live without the stalk it holds. That’s why it defends the stalk from attackers with its life."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 84,
+  "fields": {
+    "name": "Doduo",
+    "genus": "Twin Bird Pokémon",
+    "type_primary": "normal",
+    "type_secondary": "flying",
+    "description": "Its heads never sleep at the same time—each one takes a turn keeping watch while the other sleeps, switching every hour or so."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 85,
+  "fields": {
+    "name": "Dodrio",
+    "genus": "Triple Bird Pokémon",
+    "type_primary": "normal",
+    "type_secondary": "flying",
+    "description": "The strongest head with the thickest neck becomes the leader and gains primary control of the body."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 86,
+  "fields": {
+    "name": "Seel",
+    "genus": "Sea Lion Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "The colder it gets, the better it feels. It joyfully swims around oceans so cold that they are filled with floating ice."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 87,
+  "fields": {
+    "name": "Dewgong",
+    "genus": "Sea Lion Pokémon",
+    "type_primary": "water",
+    "type_secondary": "ice",
+    "description": "It stores thermal energy in its body to fend off the cold. It swims at eight knots even in frigid waters."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 88,
+  "fields": {
+    "name": "Grimer",
+    "genus": "Sludge Pokémon",
+    "type_primary": "poison",
+    "type_secondary": null,
+    "description": "When two of these Pokémon’s bodies are combined together, new poisons are created."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 89,
+  "fields": {
+    "name": "Muk",
+    "genus": "Sludge Pokémon",
+    "type_primary": "poison",
+    "type_secondary": null,
+    "description": "It’s so stinky! Muk’s body contains toxic elements, and any plant will wilt when it passes by."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 90,
+  "fields": {
+    "name": "Shellder",
+    "genus": "Bivalve Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "Clamping on to an opponent reveals its vulnerable parts, so it uses this move only as a last resort."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 91,
+  "fields": {
+    "name": "Cloyster",
+    "genus": "Bivalve Pokémon",
+    "type_primary": "water",
+    "type_secondary": "ice",
+    "description": "When attacked, it launches its spikes in quick volleys. Its innards have never been seen."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 92,
+  "fields": {
+    "name": "Gastly",
+    "genus": "Gas Pokémon",
+    "type_primary": "ghost",
+    "type_secondary": "poison",
+    "description": "It’s born from gases. Anyone would faint if engulfed by its gaseous body, which contains poison."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 93,
+  "fields": {
+    "name": "Haunter",
+    "genus": "Gas Pokémon",
+    "type_primary": "ghost",
+    "type_secondary": "poison",
+    "description": "It licks with its gaseous tongue to steal its victim’s life force. It lurks in darkness, waiting for prey."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 94,
+  "fields": {
+    "name": "Gengar",
+    "genus": "Shadow Pokémon",
+    "type_primary": "ghost",
+    "type_secondary": "poison",
+    "description": "It hides in shadows. It is said that in rooms where Gengar is hiding, the temperature drops by nearly 10 degrees Fahrenheit."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 95,
+  "fields": {
+    "name": "Onix",
+    "genus": "Rock Snake Pokémon",
+    "type_primary": "rock",
+    "type_secondary": "ground",
+    "description": "It usually lives underground. It searches for food while boring its way through the ground at 50 mph."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 96,
+  "fields": {
+    "name": "Drowzee",
+    "genus": "Hypnosis Pokémon",
+    "type_primary": "psychic",
+    "type_secondary": null,
+    "description": "When it twitches its nose, it can tell where someone is sleeping and what that person is dreaming about."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 97,
+  "fields": {
+    "name": "Hypno",
+    "genus": "Hypnosis Pokémon",
+    "type_primary": "psychic",
+    "type_secondary": null,
+    "description": "Always holding a pendulum that it swings at a steady rhythm, it causes drowsiness in anyone nearby."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 98,
+  "fields": {
+    "name": "Krabby",
+    "genus": "River Crab Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are lost in battle."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 99,
+  "fields": {
+    "name": "Kingler",
+    "genus": "Pincer Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "The larger pincer has 10,000-horsepower strength. However, it is so heavy, it is difficult to aim."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 100,
+  "fields": {
+    "name": "Voltorb",
+    "genus": "Ball Pokémon",
+    "type_primary": "electric",
+    "type_secondary": null,
+    "description": "It’s usually found in power plants. Easily mistaken for a Poké Ball, it has zapped many people."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 101,
+  "fields": {
+    "name": "Electrode",
+    "genus": "Ball Pokémon",
+    "type_primary": "electric",
+    "type_secondary": null,
+    "description": "It explodes in response to even minor stimuli. It is feared, with the nickname of the Bomb Ball."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 102,
+  "fields": {
+    "name": "Exeggcute",
+    "genus": "Egg Pokémon",
+    "type_primary": "grass",
+    "type_secondary": "psychic",
+    "description": "Using telepathy only fellow Exeggcute can pick up on, they always form a cluster of six."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 103,
+  "fields": {
+    "name": "Exeggutor",
+    "genus": "Coconut Pokémon",
+    "type_primary": "grass",
+    "type_secondary": "psychic",
+    "description": "It is said that on rare occasions, one of its heads will drop off and continue on as an Exeggcute."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 104,
+  "fields": {
+    "name": "Cubone",
+    "genus": "Lonely Pokémon",
+    "type_primary": "ground",
+    "type_secondary": null,
+    "description": "When it thinks of its dead mother, it cries. Its crying makes the skull it wears rattle hollowly."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 105,
+  "fields": {
+    "name": "Marowak",
+    "genus": "Bone Keeper Pokémon",
+    "type_primary": "ground",
+    "type_secondary": null,
+    "description": "The bones it uses have been in its possession since it was born. It has a ferocious nature."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 106,
+  "fields": {
+    "name": "Hitmonlee",
+    "genus": "Kicking Pokémon",
+    "type_primary": "fighting",
+    "type_secondary": null,
+    "description": "It has complete control over the ligaments in its legs, expanding and contracting them to double the reach of its kicks."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 107,
+  "fields": {
+    "name": "Hitmonchan",
+    "genus": "Punching Pokémon",
+    "type_primary": "fighting",
+    "type_secondary": null,
+    "description": "Its fists are masses of muscle. It takes a break every three minutes to steady its breath and mood."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 108,
+  "fields": {
+    "name": "Lickitung",
+    "genus": "Licking Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "Wields its long tongue deftly, as though it were an arm. The Pokémon’s viscous saliva, once it has been collected and boiled down, yields a strong and highly useful adhesive."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 109,
+  "fields": {
+    "name": "Koffing",
+    "genus": "Poison Gas Pokémon",
+    "type_primary": "poison",
+    "type_secondary": null,
+    "description": "The poisonous gases it contains are a little bit lighter than air. That’s why it’s always slightly airborne."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 110,
+  "fields": {
+    "name": "Weezing",
+    "genus": "Poison Gas Pokémon",
+    "type_primary": "poison",
+    "type_secondary": null,
+    "description": "When it inhales poisonous gases from garbage, its body expands, and its insides smell much worse."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 111,
+  "fields": {
+    "name": "Rhyhorn",
+    "genus": "Spikes Pokémon",
+    "type_primary": "ground",
+    "type_secondary": "rock",
+    "description": "Once it starts running, it won’t stop—even if it crashes through boulders. This disposition is what’s caused its habitat to expand."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 112,
+  "fields": {
+    "name": "Rhydon",
+    "genus": "Drill Pokémon",
+    "type_primary": "ground",
+    "type_secondary": "rock",
+    "description": "It evolved to walk using only its hind legs, which has allowed it to expand its habitat even onto steep mountains."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 113,
+  "fields": {
+    "name": "Chansey",
+    "genus": "Egg Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "It walks carefully to prevent its egg from breaking. However, it is extremely fast at running away."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 114,
+  "fields": {
+    "name": "Tangela",
+    "genus": "Vine Pokémon",
+    "type_primary": "grass",
+    "type_secondary": null,
+    "description": "It is cloaked entirely in blue vines, preventing any glimpse of its true identity. The vines impart a refreshing sensation when chewed—they’re useful as a spice."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 115,
+  "fields": {
+    "name": "Kangaskhan",
+    "genus": "Parent Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "It raises its offspring in its belly pouch. It lets its baby out to play only when it feels safe to do so."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 116,
+  "fields": {
+    "name": "Horsea",
+    "genus": "Dragon Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "It maintains balance using its tail, which is wound up like a coil. It may spray ink from its mouth."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 117,
+  "fields": {
+    "name": "Seadra",
+    "genus": "Dragon Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "Its fin tips leak poison. Its fins and bones are highly valued as ingredients in herbal medicine."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 118,
+  "fields": {
+    "name": "Goldeen",
+    "genus": "Goldfish Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "It swims at a steady five knots. If it senses danger, it will strike back with its sharp horn."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 119,
+  "fields": {
+    "name": "Seaking",
+    "genus": "Goldfish Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "To protect its family, it will fight with its drill-sharp horn. It lives in hollowed rocks in streams."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 120,
+  "fields": {
+    "name": "Staryu",
+    "genus": "Star Shape Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "Even if its body is torn, it can regenerate as long as the glowing central core remains intact."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 121,
+  "fields": {
+    "name": "Starmie",
+    "genus": "Mysterious Pokémon",
+    "type_primary": "water",
+    "type_secondary": "psychic",
+    "description": "At the center of its body is a red core that sends mysterious radio signals into the night sky."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 122,
+  "fields": {
+    "name": "Mr. Mime",
+    "genus": "Barrier Pokémon",
+    "type_primary": "psychic",
+    "type_secondary": "fairy",
+    "description": "The behavior of this clown-like Pokémon reminds one of pantomime. It creates invisible walls using a force emitted from its fingertips."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 123,
+  "fields": {
+    "name": "Scyther",
+    "genus": "Mantis Pokémon",
+    "type_primary": "bug",
+    "type_secondary": "flying",
+    "description": "It tears and shreds prey with its wickedly sharp scythes. It very rarely spreads its wings to fly."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 124,
+  "fields": {
+    "name": "Jynx",
+    "genus": "Human Shape Pokémon",
+    "type_primary": "ice",
+    "type_secondary": "psychic",
+    "description": "Its cries sound like human speech. However, it is impossible to tell what it is trying to say."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 125,
+  "fields": {
+    "name": "Electabuzz",
+    "genus": "Electric Pokémon",
+    "type_primary": "electric",
+    "type_secondary": null,
+    "description": "Research is progressing on storing lightning in Electabuzz so this energy can be used at any time."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 126,
+  "fields": {
+    "name": "Magmar",
+    "genus": "Spitfire Pokémon",
+    "type_primary": "fire",
+    "type_secondary": null,
+    "description": "Wavering flames similar to those of the sun appear on the surface of this Pokémon’s body."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 127,
+  "fields": {
+    "name": "Pinsir",
+    "genus": "Stag Beetle Pokémon",
+    "type_primary": "bug",
+    "type_secondary": null,
+    "description": "It swings its long pincers wildly to attack. During cold periods, it hides deep in forests."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 128,
+  "fields": {
+    "name": "Tauros",
+    "genus": "Wild Bull Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "They fight each other by locking horns. The herd’s protectors take pride in their battle-scarred horns."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 129,
+  "fields": {
+    "name": "Magikarp",
+    "genus": "Fish Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "It is virtually worthless in terms of both power and speed. It is the weakest and most pathetic Pokémon in the world."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 130,
+  "fields": {
+    "name": "Gyarados",
+    "genus": "Atrocious Pokémon",
+    "type_primary": "water",
+    "type_secondary": "flying",
+    "description": "In ancient literature, there is a record of a Gyarados that razed a village when violence flared."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 131,
+  "fields": {
+    "name": "Lapras",
+    "genus": "Transport Pokémon",
+    "type_primary": "water",
+    "type_secondary": "ice",
+    "description": "Able to understand human speech and very intelligent, it loves to swim in the sea with people on its back."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 132,
+  "fields": {
+    "name": "Ditto",
+    "genus": "Transform Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "It can freely recombine its own cellular structure to transform into other life-forms."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 133,
+  "fields": {
+    "name": "Eevee",
+    "genus": "Evolution Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "Thanks to its unstable genetic makeup, this special Pokémon conceals many different possible evolutions."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 134,
+  "fields": {
+    "name": "Vaporeon",
+    "genus": "Bubble Jet Pokémon",
+    "type_primary": "water",
+    "type_secondary": null,
+    "description": "It has evolved to be suited for an aquatic life. It can become invisible when it melts away into water."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 135,
+  "fields": {
+    "name": "Jolteon",
+    "genus": "Lightning Pokémon",
+    "type_primary": "electric",
+    "type_secondary": null,
+    "description": "It absorbs negative ions from the atmosphere to spit out 10,000 volts of electricity."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 136,
+  "fields": {
+    "name": "Flareon",
+    "genus": "Flame Pokémon",
+    "type_primary": "fire",
+    "type_secondary": null,
+    "description": "It has a flame sac inside its body. After inhaling deeply, it blows out flames of nearly 3,000 degrees Fahrenheit."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 137,
+  "fields": {
+    "name": "Porygon",
+    "genus": "Virtual Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "Porygon is an artificial Pokémon created using advanced scientific means. It can move freely through cyberspace."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 138,
+  "fields": {
+    "name": "Omanyte",
+    "genus": "Spiral Pokémon",
+    "type_primary": "rock",
+    "type_secondary": "water",
+    "description": "It’s a Pokémon that was resurrected from a fossil using modern science. It swam in ancient seas."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 139,
+  "fields": {
+    "name": "Omastar",
+    "genus": "Spiral Pokémon",
+    "type_primary": "rock",
+    "type_secondary": "water",
+    "description": "It is thought that this Pokémon became extinct because its spiral shell grew too large."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 140,
+  "fields": {
+    "name": "Kabuto",
+    "genus": "Shellfish Pokémon",
+    "type_primary": "rock",
+    "type_secondary": "water",
+    "description": "It is thought to have inhabited beaches 300 million years ago. It is protected by a sturdy shell."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 141,
+  "fields": {
+    "name": "Kabutops",
+    "genus": "Shellfish Pokémon",
+    "type_primary": "rock",
+    "type_secondary": "water",
+    "description": "It is thought that this Pokémon came onto land because its prey adapted to life on land."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 142,
+  "fields": {
+    "name": "Aerodactyl",
+    "genus": "Fossil Pokémon",
+    "type_primary": "rock",
+    "type_secondary": "flying",
+    "description": "It was regenerated from a pterosaur’s genetic matter that was found in amber. It flies with high- pitched cries."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 143,
+  "fields": {
+    "name": "Snorlax",
+    "genus": "Sleeping Pokémon",
+    "type_primary": "normal",
+    "type_secondary": null,
+    "description": "Its stomach’s digestive juices can dissolve any kind of poison. Eating things off the ground doesn’t bother it at all."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 144,
+  "fields": {
+    "name": "Articuno",
+    "genus": "Freeze Pokémon",
+    "type_primary": "ice",
+    "type_secondary": "flying",
+    "description": "This legendary bird Pokémon can create blizzards by freezing moisture in the air."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 145,
+  "fields": {
+    "name": "Zapdos",
+    "genus": "Electric Pokémon",
+    "type_primary": "electric",
+    "type_secondary": "flying",
+    "description": "This legendary Pokémon is said to live in thunderclouds. It freely controls lightning bolts."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 146,
+  "fields": {
+    "name": "Moltres",
+    "genus": "Flame Pokémon",
+    "type_primary": "fire",
+    "type_secondary": "flying",
+    "description": "It is one of the legendary bird Pokémon. Its appearance is said to indicate the coming of spring."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 147,
+  "fields": {
+    "name": "Dratini",
+    "genus": "Dragon Pokémon",
+    "type_primary": "dragon",
+    "type_secondary": null,
+    "description": "This Pokémon is full of life energy. It continually sheds its skin and grows steadily larger."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 148,
+  "fields": {
+    "name": "Dragonair",
+    "genus": "Dragon Pokémon",
+    "type_primary": "dragon",
+    "type_secondary": null,
+    "description": "Its crystalline orbs appear to give this Pokémon the power to freely control the weather."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 149,
+  "fields": {
+    "name": "Dragonite",
+    "genus": "Dragon Pokémon",
+    "type_primary": "dragon",
+    "type_secondary": "flying",
+    "description": "It is said to make its home somewhere in the sea. It guides wrecked ships to shore."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 150,
+  "fields": {
+    "name": "Mewtwo",
+    "genus": "Genetic Pokémon",
+    "type_primary": "psychic",
+    "type_secondary": null,
+    "description": "It was created by a scientist after years of horrific gene-splicing and DNA-engineering experiments."
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 151,
+  "fields": {
+    "name": "Mew",
+    "genus": "New Species Pokémon",
+    "type_primary": "psychic",
+    "type_secondary": null,
+    "description": "Because it can use all kinds of moves, many scientists believe Mew to be the ancestor of Pokémon."
+  }
+}
+]

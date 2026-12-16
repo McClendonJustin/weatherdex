@@ -3,11 +3,14 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: cp_student
-      POSTGRES_DB: poke_db
-      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+      # The database user now has a password (from .env); connections without it are refused.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "5433:5432"
+      # Only this computer can reach the database from outside Docker (for a database viewer
+      # on port 5433); other machines on the network can't. The backend uses the Docker network.
+      - "127.0.0.1:5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -16,19 +19,41 @@ services:
       timeout: 5s
       retries: 10
   
+  # In-memory cache for responses from outside APIs (geocoder, forecast, later PokeAPI).
+  # No ports are published, so only the other containers can reach it. It keeps nothing on
+  # disk (a cache can start empty) and is capped at 128 MB, dropping the least recently used
+  # entries when full.
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   backend:
     build: .
+    # Development only: Django's auto-reloading server (the image itself defaults to Gunicorn).
+    command: python manage.py runserver 0.0.0.0:8000
     ports:
       - "8000:8000"
+    env_file:
+      - .env
     environment:
-      POSTGRES_USER: cp_student
-      DB_HOST: db
-      DB_PORT: 5432
+      # Where Django finds Redis (the "redis" in the URL is the service name above). Uses the
+      # value from .env if you set REDIS_URL there, otherwise this default.
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/1}
     volumes:
       - ./:/app
     depends_on:
       db:
         condition: service_healthy
+      # "service_started", not "service_healthy": the cache is optional, so the backend must
+      # still start even if Redis has a problem.
+      redis:
+        condition: service_started
 
 volumes:
   pgdata:

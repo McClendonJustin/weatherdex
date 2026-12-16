@@ -5,16 +5,16 @@ As an unauthenticated user, when I visit the homepage, I expect:
   - The ability to view the latest expeditions
     - This could include:
     - Trainer Name (a.k.a GamerTag)
-    - Destination of expedition
-    - Weather at Time/Location of expedition
-    - Team suggested (or planned)
+    - Location of expedition
+    - Weather at Time/Location of expedition (This could be "Date • 02:00 PM • Cloudy")
+    - Team (This could be "Name/Type *Generated* or From Favorites")
 
 As an unauthenticated user, when I visit a Pokemon's detail page, I expect:
   - To see an overview of that Pokemon
     - Name
+    - Image (from assets URL)
     - Type
-    - Description
-    - Available Fast and Charged moves
+    - Description (flavor from PokeAPI.co)
 
 As an unauthenticated user, when I click Sign-In / Sign-Up, I expect:
   - A screen that allows me to Sign-Up with:
@@ -25,7 +25,7 @@ As an unauthenticated user, when I click Sign-In / Sign-Up, I expect:
 
 As an unauthenticated user, when I click Sign-In / Sign-Up, I expect:
   - A screen that allows me to Sign-In with:
-    - My Trainer Name
+    - My Trainer Name or Email
     - My Password
 
 As an authenticated user, when I visit the homepage, I expect:
@@ -47,27 +47,28 @@ As an authenticated user, when I visit the Profile page, I expect:
     - The ability to reset my Password
     - The ability to delete my profile
 
+As an authenticated user, when I visit another Trainers page, I expect:
+  - to see an overview page with:
+    - Their Roster
+    - Their Favorite Teams
+
 As an authenticated user, when I visit a Pokemon's detail page, I expect:
   - To see an overview of that Pokemon
     - Name
     - Type
     - Description
-  - The ability to select a Fast Move and a Charged Move
+  - The ability to select a Fast Move Type and a Charged Move Type
   - The ability to add that pokemon to my Roster
+  - If that Pokemon is already on my Roster, I should be able to update it's Move Types
 
 As an authenticated user, when I visit the Roster page, I expect:
   - To see an overview page with:
     - A selection of options like:
     - Manage my Roster
       - View all Pokemon on my Roster
-      - Navigate to a Pokemon's Detail Page, and select a new Fast or Charged Move and update its moves in my Roster
+      - Navigate to a Pokemon's Detail Page, and select a new Fast or Charged Move Type and update it in my Roster
       - Delete a Pokemon from my Roster (Traded away maybe?)
     - Favorite Teams
-
-As an authenticated user, when I visit another Trainers page, I expect:
-  - to see an overview page with:
-    - Their Roster
-    - Their Favorite Teams
 
 As an authenticated user, when I visit the Expedition page, I expect:
   - to see an overview page that:
@@ -86,10 +87,10 @@ As an authenticated user, when I choose to create an Expedition, I expect:
       - To be taken to the Expedition Details page for my new Expedition
 
 As an authenticated user, when I visit an Expedition's Details page, I expect:
-  - to see an overview that page offers:
+  - to see an overview page that offers:
     - Planned Time
     - Planned Location
-    - Weather conditions at above criteria
+    - Weather conditions at above criteria (Clear, Cloudy, Partly Cloudy...)
     - A recommended Team based on my Roster
       - This team should pull from my Favorite Teams if one is applicable
       - The ability to generate a new Team (based on my roster)
@@ -109,16 +110,17 @@ Notes:
       available pokemon from the Roster if Weather Boosted pokemon is < 6
   - Open-Meteo API restricts forecast window, users should not be able to schedule Expeditions in the past
     or more than 7 days out.
-  - A pokemon deleted from the Roster will be deleted from any Favorite Teams
-    - Incomplete Favorite Teams will not be recommended during Expedition creation
+  - A pokemon deleted from the Roster will be deleted from any saved Teams
+    - Incomplete saved Teams will not be recommended during Expedition creation
   - When navigating to the Pokemon Details page from the Roster:
     - Display pokemon details related to that Roster Pokemon, and any changes as updates to that pokemon, not a new entry
   - Pokemon Go Moves List : https://pokemon.gameinfo.io/en/moves#fast-attacks
   - Pokemon Go Weather Boost : https://pogoweather.com/weather-boost-guide
-  - Pokemon.com Image Assets : https://assets.pokemon.com/assets/cms2/img/pokedex/full/<id>.png
-  - Pokemon.com Image Assets : https://assets.pokemon.com/assets/cms2/img/pokedex/detail/<id>.png
-  - Pokemon Details : https://pokeapi.co/v2/pokemon-species/{id}/ : flavor_text_entries
-
+  - Pokemon.com Image Assets : https://assets.pokemon.com/assets/cms2/img/pokedex/full/<id>.png zero-padded if < 100
+  - Pokemon.com Image Assets : https://assets.pokemon.com/assets/cms2/img/pokedex/detail/<id>.png zero-padded if < 100
+  - Pokemon Details : https://pokeapi.co/api/v2/pokemon-species/{id}/ : flavor_text_entries
+  - Weather Priority: Snow → Rainy → Fog → Windy → Cloudy → Partly Cloudy → Clear
+    - Windy if wind speed >= 17 mph
 
   22 DEC - Deadline
   21 DEC - RECORDING

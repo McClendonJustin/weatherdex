@@ -1,0 +1,42 @@
+# Secrets: never commit these. Commit the .env.example template instead.
+.env
+.env.*
+!.env.example
+!example.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / front end build output
+node_modules/
+dist/
+
+# Test, coverage and tooling caches
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Django collectstatic output (generated at deploy time) and local databases/logs
+staticfiles/
+*.sqlite3
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Claude Code personal (machine-specific) settings; keep settings.json, which is shared
+.claude/settings.local.json
+
+# Personal notes, plans and design drafts (kept local)
+utilities/*
+!utilities/user_stories
+!utilities/poke_planner_drawsql.png
+client/FRONTEND_PLAN.md
+.playwright-mcp/

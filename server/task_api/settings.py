@@ -11,6 +11,9 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+import os
+
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,12 +23,33 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-z519%hr4nd^3q9*x(+oqtf$aay7%uwg9znl@^j^z7kpnhl^%2*'
+# The app refuses to start without one (set it in .env; see .env.example).
+SECRET_KEY = os.environ.get("SECRET_KEY")
+if not SECRET_KEY:
+    raise ImproperlyConfigured("The SECRET_KEY environment variable is not set.")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Off unless the DEBUG environment variable is exactly "True".
+DEBUG = os.environ.get("DEBUG") == "True"
 
-ALLOWED_HOSTS = []
+# The host names this server answers to, comma separated in the ALLOWED_HOSTS environment
+# variable (e.g. "pokeplanner.example.com,localhost"). Defaults to local development only.
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    if host.strip()
+]
+
+# The web addresses the React front end is served from. Browsers only let that page call this
+# API if the address is listed here (CORS). Comma separated in CORS_ALLOWED_ORIGINS; the default
+# is the Vite dev server.
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get("CORS_ALLOWED_ORIGINS", "http://localhost:5173").split(",")
+    if origin.strip()
+]
+
+AUTH_USER_MODEL = 'users_app.User'
 
 
 # Application definition
@@ -39,11 +63,18 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rest_framework.authtoken',
+    'corsheaders',
+    'users_app',
+    'pokemon_app',
+    'roster_app',
+    'teams_app',
+    'expeditions_app',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -77,12 +108,60 @@ WSGI_APPLICATION = 'task_api.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'poke_db',
-        'USER': 'cp_student',
-        'PASSWORD': 'password',
-        'HOST': 'db',
-        'PORT': '5432',
+        'NAME': os.environ.get("POSTGRES_DB"),
+        'USER': os.environ.get("POSTGRES_USER"),
+        'PASSWORD': os.environ.get("POSTGRES_PASSWORD"),
+        'HOST': os.environ.get("DB_HOST"),
+        'PORT': os.environ.get("DB_PORT"),
     }
+}
+
+
+# Cache
+# https://docs.djangoproject.com/en/6.1/topics/cache/
+
+# Where responses from outside APIs (geocoder, forecast) are remembered. With REDIS_URL set
+# (docker compose sets it) the cache is Redis, shared by every worker. The short socket
+# timeouts make a missing or slow Redis fail fast (the code in expeditions_app/weather.py
+# then simply carries on without the cache). Without REDIS_URL (for example running outside
+# Docker) it falls back to a simple in-process cache so the app still works.
+REDIS_URL = os.environ.get("REDIS_URL")
+if REDIS_URL:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+            'LOCATION': REDIS_URL,
+            'KEY_PREFIX': 'pokeplanner',
+            'OPTIONS': {
+                'socket_connect_timeout': 1,
+                'socket_timeout': 1,
+            },
+        }
+    }
+else:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        }
+    }
+
+
+# Logging
+# https://docs.djangoproject.com/en/6.1/topics/logging/
+
+# Prints log messages to the console (so they show up in "docker compose logs backend").
+# Everything at WARNING and above is shown; our expeditions_app code also shows INFO
+# messages such as cache hits and misses.
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {'class': 'logging.StreamHandler'},
+    },
+    'root': {'handlers': ['console'], 'level': 'WARNING'},
+    'loggers': {
+        'expeditions_app': {'level': 'INFO'},
+    },
 }
 
 
@@ -122,12 +201,34 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Where `collectstatic` gathers the admin's CSS/JS so Nginx can serve it in production
+# (runs from entrypoint.sh on container start). docker-compose.prod.yml shares this folder
+# with the Nginx container through a volume.
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
+# Prints emails to the console (nothing is actually sent) until a real mail service is set up.
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+
+# Django REST framework
+# https://www.django-rest-framework.org/api-guide/settings/
+
+# Every endpoint uses token authentication and requires a login unless its view says otherwise
+# (public views such as register, login, the Pokémon search and the feed set AllowAny
+# themselves), so a forgotten permission can never leave an endpoint open. Responses are always
+# JSON (no browsable API page).
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    'DEFAULT_RENDERER_CLASSES': [
+        'rest_framework.renderers.JSONRenderer',
+    ],
 }
