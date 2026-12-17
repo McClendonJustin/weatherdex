@@ -38,10 +38,27 @@ class RosterTests(APITestCase):
         response = self.client.post("/api/v1/roster/", {"pokedex_id": 4}, format="json")
         self.assertEqual(response.status_code, 201)
 
-    def test_changing_the_species_is_ignored_but_moves_can_change(self):
+    def test_changing_the_species_is_refused_and_nothing_is_saved(self):
         entry_id = self.add().json()["id"]
         response = self.client.patch(
             f"/api/v1/roster/{entry_id}/", {"pokedex_id": 4, "move_fast_type": "water"}, format="json"
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("pokedex_id", response.json())
+        entry = Roster.objects.get(pk=entry_id)
+        self.assertEqual(entry.pokemon_id, 25)
+        self.assertEqual(entry.move_fast_type, "electric")
+
+    def test_moves_can_change_without_sending_the_species(self):
+        entry_id = self.add().json()["id"]
+        response = self.client.patch(f"/api/v1/roster/{entry_id}/", {"move_fast_type": "water"}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Roster.objects.get(pk=entry_id).move_fast_type, "water")
+
+    def test_resending_the_same_species_is_accepted(self):
+        entry_id = self.add().json()["id"]
+        response = self.client.patch(
+            f"/api/v1/roster/{entry_id}/", {"pokedex_id": 25, "move_fast_type": "water"}, format="json"
         )
         self.assertEqual(response.status_code, 200)
         entry = Roster.objects.get(pk=entry_id)

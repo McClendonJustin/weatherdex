@@ -310,8 +310,8 @@ class ExpeditionTests(APITestCase):
         past = self.make_expedition(self.user, days=-1)
         self.assertEqual(self.client.get(f"/api/v1/expeditions/{past.id}/").status_code, 200)
         self.assertIsNone(self.client.get(f"/api/v1/expeditions/{past.id}/").json()["team_complete"])
-        self.assertEqual(self.client.patch(f"/api/v1/expeditions/{past.id}/", {"city": "Memphis"}, format="json").status_code, 403)
-        self.assertEqual(self.client.post(f"/api/v1/expeditions/{past.id}/weather/").status_code, 403)
+        self.assertEqual(self.client.patch(f"/api/v1/expeditions/{past.id}/", {"city": "Memphis"}, format="json").status_code, 409)
+        self.assertEqual(self.client.post(f"/api/v1/expeditions/{past.id}/weather/").status_code, 409)
         self.assertEqual(self.client.delete(f"/api/v1/expeditions/{past.id}/").status_code, 204)
 
     def test_list_splits_upcoming_and_past_and_hides_other_trainers(self):
@@ -413,9 +413,9 @@ class RecommendationTests(APITestCase):
         self.assertFalse(favorite["complete"])
         self.assertIn("needs 6", favorite["notice"])
 
-    def test_no_weather_is_409_and_a_past_expedition_is_403(self):
+    def test_no_weather_and_a_past_expedition_are_both_409(self):
         self.assertEqual(self.recommend(self.make_expedition(self.user, weather_condition=None)).status_code, 409)
-        self.assertEqual(self.recommend(self.make_expedition(self.user, days=-1)).status_code, 403)
+        self.assertEqual(self.recommend(self.make_expedition(self.user, days=-1)).status_code, 409)
 
     def test_other_trainers_and_anonymous_users_are_refused(self):
         expedition = self.make_expedition(self.user)

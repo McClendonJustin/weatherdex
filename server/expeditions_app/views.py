@@ -72,11 +72,13 @@ def _fetch_weather(latitude, longitude, planned_time):
 
 
 # The response for trying to change a past expedition: past expeditions can only be read or
-# deleted (not edited, and not given new weather).
+# deleted (not edited, and not given new weather). It is a 409 Conflict, not a 403: the trainer
+# owns the expedition and is allowed to act on it, but its state (already in the past) blocks this
+# action. 403 is kept for "logged in but not allowed".
 def _past_expedition_response():
     return Response(
         {"detail": "Past expeditions can only be viewed or deleted."},
-        status=status.HTTP_403_FORBIDDEN,
+        status=status.HTTP_409_CONFLICT,
     )
 
 
@@ -178,7 +180,7 @@ class ExpeditionDetail(APIView):
         expedition = self.get_object(request, pk)
         return Response(ExpeditionSerializer(expedition).data, status=status.HTTP_200_OK)
 
-    # Updates an upcoming expedition (past ones are refused with a 403). Only the fields sent
+    # Updates an upcoming expedition (past ones are refused with a 409). Only the fields sent
     # are changed. If the city or state changes, the place is geocoded again (400 if unknown,
     # 503 and no changes saved if the geocoder is down). If the time or place changes, the
     # weather is re-fetched; if that fails, the change is still saved but the OLD weather is
@@ -274,7 +276,7 @@ class ExpeditionDetail(APIView):
 # Re-fetches the weather for an upcoming expedition using its saved coordinates and time.
 # On success it saves the new condition and returns the expedition with weather_status "ok".
 # On failure it changes nothing (an existing forecast for the same time and place is still
-# valid) and returns 503 with weather_status explaining why. Past expeditions get a 403.
+# valid) and returns 503 with weather_status explaining why. Past expeditions get a 409.
 class ExpeditionWeatherRefresh(APIView):
     authentication_classes = [TokenAuthentication]
     permission_classes = [IsAuthenticated]
@@ -322,7 +324,7 @@ def _roster_entry_dict(roster_entry):
 # trainer's favorites) and the best generated team (from their whole roster). Nothing is saved.
 # Choosing a favorite is a PATCH of the expedition's team; saving a generated team comes later.
 # Needs the expedition's weather (409 if it has none: refresh it first) and an upcoming
-# expedition (403 for a past one). The scoring lives in recommender.py.
+# expedition (409 for a past one). The scoring lives in recommender.py.
 class ExpeditionRecommendations(APIView):
     authentication_classes = [TokenAuthentication]
     permission_classes = [IsAuthenticated]

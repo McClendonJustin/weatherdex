@@ -1,4 +1,4 @@
-from rest_framework.serializers import ModelSerializer, PrimaryKeyRelatedField, SerializerMethodField
+from rest_framework.serializers import ModelSerializer, PrimaryKeyRelatedField, SerializerMethodField, ValidationError
 from pokemon_app.models import Pokemon
 from pokemon_app.serializers import PokemonSummarySerializer
 from .models import Roster
@@ -24,7 +24,16 @@ class RosterSerializer(ModelSerializer):
         
     def get_teams(self, obj):
         return list(obj.team_memberships.values_list("team_id", flat=True))
-    
+
+    # Runs when pokedex_id is sent. On an update (PATCH /roster/<id>/) the Pokémon of an entry cannot
+    # change, so a different one is refused with a 400 instead of being silently ignored. Sending the
+    # species the entry already has is fine (a client may resend the whole object). Creating an entry
+    # (POST) has no existing instance, so any valid Pokémon is accepted there.
+    def validate_pokedex_id(self, value):
+        if isinstance(self.instance, Roster) and value != self.instance.pokemon:
+            raise ValidationError("A roster entry's Pokémon can't be changed. Delete this entry and add the Pokémon you want instead.")
+        return value
+
     def update(self, instance, validated_data):
         validated_data.pop("pokemon", None)
         return super().update(instance, validated_data)
