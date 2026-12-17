@@ -1,0 +1,19 @@
+# Files that must NOT be sent to Docker when an image is built from the repo root.
+# Used by server/nginx/Dockerfile (the web server image), whose build context is this folder.
+
+# Secrets: never part of any build context.
+**/.env
+**/.env.*
+
+# Big or generated folders the build recreates itself (npm ci, Python caches).
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/.venv
+
+# Version control, notes, mockups and tooling that the web image does not need.
+.git
+.claude
+.playwright-mcp
+utilities

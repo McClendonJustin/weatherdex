@@ -92,6 +92,39 @@ class ProfileUpdateTests(APITestCase):
         self.assertTrue(self.user.check_password("BrandNewS3cret!"))
         self.assertEqual(self.user.trainer_name, "Trainer2")
 
+    def test_password_change_rotates_the_token(self):
+        old_key = Token.objects.get(user=self.user).key
+        response = self.client.patch(
+            "/api/auth/me/", {"current_password": PASSWORD, "new_password": "BrandNewS3cret!"}, format="json"
+        )
+        self.assertEqual(response.status_code, 200)
+        new_key = response.json()["token"]
+        self.assertNotEqual(new_key, old_key)
+        self.assertFalse(Token.objects.filter(key=old_key).exists())
+        self.assertEqual(Token.objects.get(user=self.user).key, new_key)
+
+        stale = APIClient()
+        stale.credentials(HTTP_AUTHORIZATION=f"Token {old_key}")
+        self.assertEqual(stale.get("/api/auth/me/").status_code, 401)
+        fresh = APIClient()
+        fresh.credentials(HTTP_AUTHORIZATION=f"Token {new_key}")
+        self.assertEqual(fresh.get("/api/auth/me/").status_code, 200)
+
+    def test_name_only_change_keeps_the_token(self):
+        old_key = Token.objects.get(user=self.user).key
+        response = self.client.patch("/api/auth/me/", {"trainer_name": "Trainer2"}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("token", response.json())
+        self.assertEqual(Token.objects.get(user=self.user).key, old_key)
+
+    def test_failed_password_change_keeps_the_token(self):
+        old_key = Token.objects.get(user=self.user).key
+        response = self.client.patch(
+            "/api/auth/me/", {"current_password": "wrong", "new_password": "BrandNewS3cret!"}, format="json"
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(Token.objects.get(user=self.user).key, old_key)
+
 
 # DELETE /api/auth/me/ is a hard delete that needs the password.
 class DeleteProfileTests(APITestCase):

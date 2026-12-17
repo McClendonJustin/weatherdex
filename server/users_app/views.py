@@ -142,22 +142,28 @@ class Me(APIView):
             )
             name_serializer.is_valid(raise_exception=True)
 
+        # A password change also rotates the login token: every old token is deleted (so any other
+        # device or stolen token stops working) and a new one is created inside the same transaction.
+        # The response carries it, and the front end swaps it in so this browser stays signed in.
+        new_token = None
         with transaction.atomic():
             if password_serializer:
                 password_serializer.save()
+                Token.objects.filter(user=request.user).delete()
+                new_token = Token.objects.create(user=request.user)
                 detail.append("Password changed successfully.")
             if name_serializer:
                 name_serializer.save()
                 detail.append("Trainer name changed successfully.")
 
         if detail:
-            return Response(
-                {
-                    "detail": " ".join(detail),
-                    "user": UserSerializer(request.user).data,
-                },
-                status=status.HTTP_200_OK,
-            )
+            payload = {
+                "detail": " ".join(detail),
+                "user": UserSerializer(request.user).data,
+            }
+            if new_token is not None:
+                payload["token"] = new_token.key
+            return Response(payload, status=status.HTTP_200_OK)
             
         return Response(
             {"detail": "Please provide trainer_name or current_password and new_password."},

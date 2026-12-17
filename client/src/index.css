@@ -1,0 +1,2 @@
+/* Loads Tailwind's utility classes for the whole app (imported once, in main.jsx). */
+@import "tailwindcss";
