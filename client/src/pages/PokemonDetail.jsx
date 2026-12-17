@@ -5,7 +5,38 @@ import RosterPanel from '../components/RosterPanel'
 import Spinner from '../components/Spinner'
 import TypeBadge from '../components/TypeBadge'
 import useGet from '../hooks/useGet'
+import { formatHeight, formatWeight } from '../lib/format'
 import { btn } from '../lib/styles'
+
+// The height and weight line under the category. It comes from its own request (GET
+// /api/v1/pokemon/{id}/stats/, which our server answers from PokéAPI and Redis), so the rest of the page
+// never waits for it. While it loads, grey placeholders keep the layout from jumping; if PokéAPI can't be
+// reached, a short note takes their place.
+function Measurements({ stats, loading, error }) {
+  if (loading) {
+    return (
+      <div className="mt-2 flex gap-5" aria-hidden="true">
+        <span className="h-4 w-36 animate-pulse rounded bg-slate-200" />
+        <span className="h-4 w-40 animate-pulse rounded bg-slate-200" />
+      </div>
+    )
+  }
+  if (error || !stats) {
+    return <p className="mt-2 text-sm text-slate-400">Height and weight are unavailable right now.</p>
+  }
+  return (
+    <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600">
+      <div className="flex gap-1.5">
+        <dt className="font-semibold text-slate-500">Height</dt>
+        <dd>{formatHeight(stats.height_m)}</dd>
+      </div>
+      <div className="flex gap-1.5">
+        <dt className="font-semibold text-slate-500">Weight</dt>
+        <dd>{formatWeight(stats.weight_kg)}</dd>
+      </div>
+    </dl>
+  )
+}
 
 // The details page for one Pokémon: GET /api/v1/pokemon/{id}/ (public). Signed-out visitors see a
 // "sign in to add it" prompt. Signed-in trainers get the roster panel underneath: add it, or (when
@@ -16,6 +47,7 @@ export default function PokemonDetail() {
   const [searchParams] = useSearchParams()
   const rosterId = Number(searchParams.get('roster')) || null
   const { data: pokemon, error, loading } = useGet(`/v1/pokemon/${id}/`)
+  const { data: stats, error: statsError, loading: statsLoading } = useGet(`/v1/pokemon/${id}/stats/`)
 
   if (loading) return <Spinner />
 
@@ -46,6 +78,7 @@ export default function PokemonDetail() {
           <p className="text-sm font-semibold text-slate-400">No. {pokemon.pokedex_id}</p>
           <h1 className="text-4xl font-extrabold">{pokemon.name}</h1>
           <p className="mt-1 text-slate-500">{pokemon.genus || 'Pokémon'}</p>
+          <Measurements stats={stats} loading={statsLoading} error={statsError} />
           <div className="mt-3 flex gap-2">
             {pokemon.types.map((type) => (
               <TypeBadge key={type} type={type} className="px-3 py-1 text-sm" />

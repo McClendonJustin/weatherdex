@@ -1,10 +1,12 @@
 from django.shortcuts import get_object_or_404
+from rest_framework import status
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import Pokemon
+from .pokeapi import PokeApiError, get_measurements
 from .serializers import PokemonDetailSerializer, PokemonSummarySerializer
 
 
@@ -57,3 +59,26 @@ class PokemonDetail(APIView):
     def get(self, request, pk):
         pokemon = get_object_or_404(Pokemon, pk=pk)
         return Response(PokemonDetailSerializer(pokemon).data)
+
+
+# GET /api/v1/pokemon/<id>/stats/
+# Public. A Pokémon's height in metres and weight in kilograms, fetched live from PokéAPI by
+# pokeapi.py and remembered in Redis for a week. It is a separate request from the details above
+# so the details page can draw straight from our own database and fill this in afterwards; if
+# PokéAPI is down, only this part is missing. 404 if the Pokémon isn't in our table (PokéAPI is
+# not called), 503 with {"detail": message, "reason": code} if PokéAPI can't be reached or
+# answers badly.
+class PokemonStats(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def get(self, request, pk):
+        pokemon = get_object_or_404(Pokemon, pk=pk)
+        try:
+            measurements = get_measurements(pokemon.pokedex_id)
+        except PokeApiError as error:
+            return Response(
+                {"detail": error.message, "reason": error.reason},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+        return Response({"pokedex_id": pokemon.pokedex_id, **measurements})

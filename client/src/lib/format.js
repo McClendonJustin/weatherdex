@@ -10,3 +10,17 @@ export function formatWhen(iso) {
   const time = moment.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' })
   return `${date} · ${time}`
 }
+
+// Turns a height in metres from the API (0.4) into "0.4 m (1′04″)": metric first, then feet and inches for
+// readers used to those. We round the TOTAL inches first so a value like 11.8 inches becomes 1′00″, not 0′12″.
+export function formatHeight(metres) {
+  const totalInches = Math.round(metres * 39.3701)
+  const feet = Math.floor(totalInches / 12)
+  const inches = String(totalInches % 12).padStart(2, '0')
+  return `${metres.toFixed(1)} m (${feet}′${inches}″)`
+}
+
+// Turns a weight in kilograms from the API (6) into "6.0 kg (13.2 lb)".
+export function formatWeight(kilograms) {
+  return `${kilograms.toFixed(1)} kg (${(kilograms * 2.20462).toFixed(1)} lb)`
+}
