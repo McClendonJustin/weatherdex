@@ -19,7 +19,9 @@ from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("api/", include("users_app.urls")),
+    # The account routes (auth/register, auth/login, auth/logout, auth/me) now live under /api/v1/
+    # like every other resource, so the whole API shares one version prefix.
+    path("api/v1/", include("users_app.urls")),
     path("api/v1/pokemon/", include("pokemon_app.urls")),
     path("api/v1/roster/", include("roster_app.urls")),
     path("api/v1/teams/", include("teams_app.urls")),

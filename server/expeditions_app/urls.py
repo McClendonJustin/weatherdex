@@ -3,7 +3,7 @@ from django.urls import path
 from .views import ExpeditionsListCreate, ExpeditionDetail, ExpeditionFeed, ExpeditionRecommendations, ExpeditionWeatherRefresh
 
 urlpatterns = [
-    path("", ExpeditionsListCreate.as_view(), name="expedition-list-create"),
+    path("", ExpeditionsListCreate.as_view(), name="expedition-list"),
     # Public feed of the most recently completed expeditions (no login).
     path("feed/", ExpeditionFeed.as_view(), name="expedition-feed"),
     path("<int:pk>/", ExpeditionDetail.as_view(), name="expedition-detail"),

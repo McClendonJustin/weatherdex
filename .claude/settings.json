@@ -1,0 +1,11 @@
+{
+    "permissions": {
+        "allow": [
+            "Bash(docker compose exec -T backend python manage.py test)"
+        ],
+        "deny": [
+            "Read(./server/.env)",
+            "Read(**/.env)"
+        ]
+    }
+}

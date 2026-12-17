@@ -176,15 +176,6 @@ class DeleteAccountSerializer(serializers.Serializer):
                 }
             ]
         }
-    ],
-    "expeditions": [
-        {
-            "id": 1,
-            "time": "2026-12-25 13:30:00",
-            "location": "35.681114, -85.773092",
-            "weather_condition": "clear",
-            "team": 1
-        }
     ]
 }
 """

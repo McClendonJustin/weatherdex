@@ -31,7 +31,7 @@ function Field({ id, label, error, ...input }) {
 }
 
 // The signed-in trainer's profile: read-only account facts, rename, change password and delete account.
-// Everything goes through /api/auth/me/ (PATCH to change the name and/or password, DELETE to remove the account).
+// Everything goes through /api/v1/auth/me/ (PATCH to change the name and/or password, DELETE to remove the account).
 export default function Profile() {
   const { user, setUser } = useAuth()
   const navigate = useNavigate()
@@ -59,7 +59,7 @@ export default function Profile() {
     [setUser],
   )
 
-  // PATCH /api/auth/me/ with the new trainer name; the response carries the updated user for the header.
+  // PATCH /api/v1/auth/me/ with the new trainer name; the response carries the updated user for the header.
   const saveName = async (e) => {
     e.preventDefault()
     setNameErrors({})
@@ -70,7 +70,7 @@ export default function Profile() {
     }
     setBusy('name')
     try {
-      const res = await api.patch('/auth/me/', { trainer_name: next })
+      const res = await api.patch('/v1/auth/me/', { trainer_name: next })
       setUser(res.data.user)
       setName(res.data.user.trainer_name)
       toast('Trainer name updated')
@@ -82,7 +82,7 @@ export default function Profile() {
     }
   }
 
-  // PATCH /api/auth/me/ with the current and new password. The confirm box is only checked here.
+  // PATCH /api/v1/auth/me/ with the current and new password. The confirm box is only checked here.
   const savePassword = async (e) => {
     e.preventDefault()
     setPasswordErrors({})
@@ -90,7 +90,7 @@ export default function Profile() {
     if (passwords.next !== passwords.confirm) return setPasswordErrors({ confirm: 'The new passwords don’t match.' })
     setBusy('password')
     try {
-      const res = await api.patch('/auth/me/', { current_password: passwords.current, new_password: passwords.next })
+      const res = await api.patch('/v1/auth/me/', { current_password: passwords.current, new_password: passwords.next })
       // The server rotates the login token when the password changes; keep the new one so we stay signed in.
       if (res.data.token) localStorage.setItem(TOKEN_KEY, res.data.token)
       setPasswords({ current: '', next: '', confirm: '' })
@@ -109,14 +109,14 @@ export default function Profile() {
     setDeleting(true)
   }
 
-  // DELETE /api/auth/me/ with the password. On success the account, roster, teams and expeditions are gone,
+  // DELETE /api/v1/auth/me/ with the password. On success the account, roster, teams and expeditions are gone,
   // so we head to the home page (the login is forgotten when this page unmounts, see the effect above).
   const deleteAccount = async (e) => {
     e.preventDefault()
     setBusy('delete')
     setDeleteError('')
     try {
-      await api.delete('/auth/me/', { data: { password: deletePassword } })
+      await api.delete('/v1/auth/me/', { data: { password: deletePassword } })
       accountDeleted.current = true
       toast('Account deleted')
       navigate('/')

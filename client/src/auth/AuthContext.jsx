@@ -8,11 +8,11 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(Boolean(localStorage.getItem(TOKEN_KEY)))
 
-  // On first load: if a token is saved, ask Django who it belongs to (GET /api/auth/me/).
+  // On first load: if a token is saved, ask Django who it belongs to (GET /api/v1/auth/me/).
   useEffect(() => {
     if (!localStorage.getItem(TOKEN_KEY)) return
     api
-      .get('/auth/me/')
+      .get('/v1/auth/me/')
       .then((res) => setUser(res.data))
       .catch(() => localStorage.removeItem(TOKEN_KEY))
       .finally(() => setLoading(false))
@@ -31,28 +31,28 @@ export function AuthProvider({ children }) {
     setUser(data.user)
   }, [])
 
-  // POST /api/auth/login/ (the identifier can be a trainer name or an email). Errors are thrown to the form.
+  // POST /api/v1/auth/login/ (the identifier can be a trainer name or an email). Errors are thrown to the form.
   const login = useCallback(
     async (identifier, password) => {
-      const res = await api.post('/auth/login/', { username: identifier, password })
+      const res = await api.post('/v1/auth/login/', { username: identifier, password })
       startSession(res.data)
     },
     [startSession],
   )
 
-  // POST /api/auth/register/, which also logs the new account in.
+  // POST /api/v1/auth/register/, which also logs the new account in.
   const register = useCallback(
     async (form) => {
-      const res = await api.post('/auth/register/', form)
+      const res = await api.post('/v1/auth/register/', form)
       startSession(res.data)
     },
     [startSession],
   )
 
-  // POST /api/auth/logout/ deletes the token on the server; we forget it here either way.
+  // POST /api/v1/auth/logout/ deletes the token on the server; we forget it here either way.
   const logout = useCallback(async () => {
     try {
-      await api.post('/auth/logout/')
+      await api.post('/v1/auth/logout/')
     } catch {
       // The token may already be invalid; signing out locally is still the right result.
     }

@@ -12,7 +12,7 @@ STRONG = "Tr4inerSecret!x"
 
 def register(client, email, name, password=STRONG):
     return client.post(
-        "/api/auth/register/",
+        "/api/v1/auth/register/",
         {"email": email, "trainer_name": name, "password": password, "password_confirm": password},
         format="json",
     )
@@ -24,14 +24,14 @@ class RegistrationAndLoginTests(APITestCase):
         anon = APIClient()
         self.assertEqual(register(anon, "ash@example.com", "AshKetchum").status_code, 201)
         for who in ("ash@example.com", "AshKetchum"):
-            response = anon.post("/api/auth/login/", {"username": who, "password": STRONG}, format="json")
+            response = anon.post("/api/v1/auth/login/", {"username": who, "password": STRONG}, format="json")
             self.assertEqual(response.status_code, 200, who)
             self.assertIn("token", response.json())
 
     def test_wrong_password_is_rejected(self):
         anon = APIClient()
         register(anon, "ash@example.com", "AshKetchum")
-        response = anon.post("/api/auth/login/", {"username": "ash@example.com", "password": "nope"}, format="json")
+        response = anon.post("/api/v1/auth/login/", {"username": "ash@example.com", "password": "nope"}, format="json")
         self.assertEqual(response.status_code, 401)
 
     def test_weak_passwords_are_rejected(self):
@@ -53,11 +53,11 @@ class RegistrationAndLoginTests(APITestCase):
 
     def test_logout_invalidates_the_token(self):
         _, client = self.make_user("a@example.com", "Trainer1")
-        self.assertIn(client.post("/api/auth/logout/").status_code, (200, 204))
-        self.assertEqual(client.get("/api/auth/me/").status_code, 401)
+        self.assertIn(client.post("/api/v1/auth/logout/").status_code, (200, 204))
+        self.assertEqual(client.get("/api/v1/auth/me/").status_code, 401)
 
 
-# Changing a password or trainer name through PATCH /api/auth/me/.
+# Changing a password or trainer name through PATCH /api/v1/auth/me/.
 class ProfileUpdateTests(APITestCase):
     def setUp(self):
         super().setUp()
@@ -65,14 +65,14 @@ class ProfileUpdateTests(APITestCase):
 
     def test_weak_new_password_is_rejected(self):
         response = self.client.patch(
-            "/api/auth/me/", {"current_password": PASSWORD, "new_password": "12345678"}, format="json"
+            "/api/v1/auth/me/", {"current_password": PASSWORD, "new_password": "12345678"}, format="json"
         )
         self.assertEqual(response.status_code, 400)
 
     def test_a_failed_name_change_leaves_the_password_unchanged(self):
         self.make_user("b@example.com", "TakenName")
         response = self.client.patch(
-            "/api/auth/me/",
+            "/api/v1/auth/me/",
             {"current_password": PASSWORD, "new_password": "BrandNewS3cret!", "trainer_name": "takenname"},
             format="json",
         )
@@ -83,7 +83,7 @@ class ProfileUpdateTests(APITestCase):
 
     def test_password_and_name_change_together(self):
         response = self.client.patch(
-            "/api/auth/me/",
+            "/api/v1/auth/me/",
             {"current_password": PASSWORD, "new_password": "BrandNewS3cret!", "trainer_name": "Trainer2"},
             format="json",
         )
@@ -95,7 +95,7 @@ class ProfileUpdateTests(APITestCase):
     def test_password_change_rotates_the_token(self):
         old_key = Token.objects.get(user=self.user).key
         response = self.client.patch(
-            "/api/auth/me/", {"current_password": PASSWORD, "new_password": "BrandNewS3cret!"}, format="json"
+            "/api/v1/auth/me/", {"current_password": PASSWORD, "new_password": "BrandNewS3cret!"}, format="json"
         )
         self.assertEqual(response.status_code, 200)
         new_key = response.json()["token"]
@@ -105,14 +105,14 @@ class ProfileUpdateTests(APITestCase):
 
         stale = APIClient()
         stale.credentials(HTTP_AUTHORIZATION=f"Token {old_key}")
-        self.assertEqual(stale.get("/api/auth/me/").status_code, 401)
+        self.assertEqual(stale.get("/api/v1/auth/me/").status_code, 401)
         fresh = APIClient()
         fresh.credentials(HTTP_AUTHORIZATION=f"Token {new_key}")
-        self.assertEqual(fresh.get("/api/auth/me/").status_code, 200)
+        self.assertEqual(fresh.get("/api/v1/auth/me/").status_code, 200)
 
     def test_name_only_change_keeps_the_token(self):
         old_key = Token.objects.get(user=self.user).key
-        response = self.client.patch("/api/auth/me/", {"trainer_name": "Trainer2"}, format="json")
+        response = self.client.patch("/api/v1/auth/me/", {"trainer_name": "Trainer2"}, format="json")
         self.assertEqual(response.status_code, 200)
         self.assertNotIn("token", response.json())
         self.assertEqual(Token.objects.get(user=self.user).key, old_key)
@@ -120,13 +120,13 @@ class ProfileUpdateTests(APITestCase):
     def test_failed_password_change_keeps_the_token(self):
         old_key = Token.objects.get(user=self.user).key
         response = self.client.patch(
-            "/api/auth/me/", {"current_password": "wrong", "new_password": "BrandNewS3cret!"}, format="json"
+            "/api/v1/auth/me/", {"current_password": "wrong", "new_password": "BrandNewS3cret!"}, format="json"
         )
         self.assertEqual(response.status_code, 400)
         self.assertEqual(Token.objects.get(user=self.user).key, old_key)
 
 
-# DELETE /api/auth/me/ is a hard delete that needs the password.
+# DELETE /api/v1/auth/me/ is a hard delete that needs the password.
 class DeleteProfileTests(APITestCase):
     def setUp(self):
         super().setUp()
@@ -138,7 +138,7 @@ class DeleteProfileTests(APITestCase):
             self.make_expedition(owner, days=-1, team=team, source="favorite")
 
     def delete(self, body=None, client=None):
-        return (client or self.client).delete("/api/auth/me/", body, format="json")
+        return (client or self.client).delete("/api/v1/auth/me/", body, format="json")
 
     def test_wrong_missing_or_absent_password_keeps_the_account(self):
         for body in ({"password": "wrong"}, {}, None):
@@ -158,7 +158,7 @@ class DeleteProfileTests(APITestCase):
 
     def test_the_old_token_stops_working(self):
         self.delete({"password": PASSWORD})
-        self.assertEqual(self.client.get("/api/auth/me/").status_code, 401)
+        self.assertEqual(self.client.get("/api/v1/auth/me/").status_code, 401)
 
     def test_other_users_data_is_untouched(self):
         self.delete({"password": PASSWORD})
@@ -183,7 +183,7 @@ class DeleteProfileTests(APITestCase):
 class AccessTests(APITestCase):
     def test_private_endpoints_need_login(self):
         anon = APIClient()
-        for path in ("/api/v1/roster/", "/api/v1/teams/", "/api/v1/expeditions/", "/api/auth/me/"):
+        for path in ("/api/v1/roster/", "/api/v1/teams/", "/api/v1/expeditions/", "/api/v1/auth/me/"):
             self.assertEqual(anon.get(path).status_code, 401, path)
 
     def test_public_endpoints_stay_public(self):
