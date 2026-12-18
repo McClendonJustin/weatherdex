@@ -68,6 +68,7 @@ function Editor({ pokemon, entry, copies, teamNames, reload }) {
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         {ownsOthers ? (
           <div className="rounded-lg bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
+            <h2 className="sr-only">Add another {pokemon.name} to your roster</h2>
             You already own {copies.length} {pokemon.name}. You can add another, or edit one:{' '}
             {copies.map((c, i) => (
               <span key={c.id}>

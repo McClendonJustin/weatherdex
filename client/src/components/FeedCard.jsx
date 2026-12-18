@@ -3,8 +3,8 @@ import SourceChip from './SourceChip'
 import WeatherHero from './WeatherHero'
 import { formatWhen } from '../lib/format'
 
-// One completed expedition in the public community feed: a weather-colored block on top (where, when,
-// who, and the weather, see WeatherHero) and the team below on white.
+// One completed expedition in the public community feed: a weather-colored block on top (where, when
+// and the weather, see WeatherHero) and below it on white who went, their team and the team's pictures.
 // Trainer and team names are user-typed, so they are rendered as plain text (React escapes them).
 export default function FeedCard({ item }) {
   return (
@@ -13,16 +13,20 @@ export default function FeedCard({ item }) {
         condition={item.weather_condition}
         boosted={false}
         rounded="rounded-t-2xl"
-        eyebrow={<h3>{item.city}, {item.state} · {formatWhen(item.time)} · by {item.trainer_name}</h3>}
+        eyebrow={<h3>{item.city}, {item.state} · {formatWhen(item.time)}</h3>}
       />
 
       <div className="p-4">
-        {item.team_name && (
-          <p className="mb-3 flex flex-wrap items-center gap-2 text-sm text-slate-500">
-            Team: <span className="font-medium text-slate-700">{item.team_name}</span>
-            <SourceChip source={item.team_source} />
-          </p>
-        )}
+        <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500">
+          <span>by <span className="font-medium text-slate-700">{item.trainer_name}</span></span>
+          {item.team_name && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>Team: <span className="font-medium text-slate-700">{item.team_name}</span></span>
+              <SourceChip source={item.team_source} />
+            </>
+          )}
+        </p>
 
         {item.team_pokemon.length ? (
           <div className="grid grid-cols-3 gap-2 sm:gap-3 md:grid-cols-6">
