@@ -153,7 +153,8 @@ def _flatten_chain(node, depth, line):
 # [{"pokedex_id": 1, "depth": 0}, {"pokedex_id": 2, "depth": 1}, {"pokedex_id": 3, "depth": 2}],
 # or a list of one when it doesn't evolve. It takes two PokéAPI requests: the species says which
 # chain it belongs to, and the chain holds the family tree. Both answers are cached: the chain
-# number per Pokémon, and the finished list per chain (so a whole family shares one entry).
+# number per Pokémon (filled in for the whole family at once), and the finished list per chain (so a
+# whole family shares one entry).
 # Failures are never cached, so the next visitor tries again.
 def get_evolution_line(pokedex_id):
     chain_key = f"pokeapi:chain-of:{pokedex_id}"
@@ -180,4 +181,9 @@ def get_evolution_line(pokedex_id):
         logger.warning("PokéAPI evolution chain %s was in an unexpected shape.", chain_id)
         raise PokeApiError("service_error")
     _cache_set(line_key, line, EVOLUTION_CACHE_SECONDS)
+    # Every member of a family belongs to the same chain, so remember that for all of them now. Without
+    # this, the first visit to each relative (Ivysaur after Bulbasaur) would still need its own species
+    # request to PokéAPI just to learn a chain number we already know.
+    for member in line:
+        _cache_set(f"pokeapi:chain-of:{member['pokedex_id']}", chain_id, EVOLUTION_CACHE_SECONDS)
     return line

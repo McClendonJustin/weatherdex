@@ -381,8 +381,10 @@ nothing needs doing by hand. To check:
 - **Rate limits (production, in Nginx).** Login and register share about 10 requests a minute per
   IP address; creating an expedition and refreshing its weather share about 30 a minute; and the
   live PokéAPI lookups (`pokemon/<id>/stats/` and `pokemon/<id>/evolutions/`, sharing one allowance)
-  allow about 60 a minute, so nobody can hammer PokéAPI through this server. Beyond that the answer is `429 Too Many Requests` with a short
-  JSON message. Development doesn't go through Nginx, so it has no limits.
+  allow about 120 a minute (with a burst of 40), so nobody can hammer PokéAPI through this server.
+  Each Pokémon page makes one of each lookup, and the limit counts a request even when Redis already
+  had the answer. Beyond that the answer is `429 Too Many Requests` with a short JSON message.
+  Development doesn't go through Nginx, so it has no limits.
 - **HTTPS.** Production uses a free Let's Encrypt certificate. Plain-HTTP requests are redirected to
   HTTPS, only TLS 1.2 and 1.3 are accepted, and Django sends a `Strict-Transport-Security` (HSTS)
   header, which tells browsers to use HTTPS only for this site. It also marks the admin's cookies as

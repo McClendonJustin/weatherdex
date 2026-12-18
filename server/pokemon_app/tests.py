@@ -232,15 +232,15 @@ class PokemonEvolutionTests(APITestCase):
         evolutions = self.evolutions(1).json()["evolutions"]
         self.assertEqual([e["pokedex_id"] for e in evolutions], [1, 2])
 
-    def test_a_family_is_fetched_once_and_then_served_from_the_cache(self):
+    def test_a_family_is_fetched_once_and_then_every_member_is_served_from_the_cache(self):
         self.evolutions(1)
         self.assertEqual(self.get_mock.call_count, 2)
         self.evolutions(1)
         self.assertEqual(self.get_mock.call_count, 2)
         self.evolutions(2)
-        self.assertEqual(self.get_mock.call_count, 3)
+        self.assertEqual(self.get_mock.call_count, 2)
         self.evolutions(3)
-        self.assertEqual(self.get_mock.call_count, 4)
+        self.assertEqual(self.get_mock.call_count, 2)
 
     def test_unknown_pokemon_is_404_without_calling_pokeapi(self):
         self.assertEqual(self.evolutions(9999).status_code, 404)
