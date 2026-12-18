@@ -1,8 +1,10 @@
 # Production stack (used on the AWS server; can also be tested locally).
 #   docker compose -f docker-compose.prod.yml up -d --build
 # Differences from docker-compose.yml (development):
-#   - Nginx is the only service reachable from outside (port 80); the database, Redis and
-#     the backend publish no ports.
+#   - Nginx is the only service reachable from outside (ports 80 and 443; 80 just redirects to
+#     HTTPS); the database, Redis and the backend publish no ports.
+#   - HTTPS: Nginx needs the Let's Encrypt certificate in the `letsencrypt` volume before it can
+#     start. Get it once with the `certbot` service; `certbot-renew` then keeps it fresh.
 #   - The backend runs Gunicorn (entrypoint.sh) from the code baked into the image, with no
 #     source folder mounted, and DEBUG forced off.
 #   - Every service restarts on its own after a crash or a server reboot.
@@ -65,13 +67,23 @@ services:
       dockerfile: server/nginx/Dockerfile
     restart: unless-stopped
     ports:
+      # 80 only redirects to HTTPS and answers Let's Encrypt's check; 443 is the real site.
       - "80:80"
-      # Later, for HTTPS (see nginx/default.conf): - "443:443"
+      - "443:443"
     volumes:
       - static_files:/var/www/static:ro
       # Where Certbot drops the small proof-of-ownership files Let's Encrypt asks for. Nginx serves
       # this folder at /.well-known/acme-challenge/ (see default.conf). Read-only: Nginx only serves it.
       - certbot_webroot:/var/www/certbot:ro
+      # The HTTPS certificate and key that Certbot stored (read-only: Nginx never changes them).
+      # Nginx will NOT start until the certificate exists here (see the README's HTTPS section).
+      - letsencrypt:/etc/letsencrypt:ro
+    # Nginx reads the certificate only when it starts or reloads. Certbot renews it in the background
+    # (the certbot-renew service below), so this reloads Nginx every 6 hours to pick up a new one. A
+    # reload keeps serving visitors without dropping connections. (This is the pattern the official
+    # Nginx image documents; `$$` is how Compose writes a literal `$`.)
+    command: >-
+      /bin/sh -c 'while :; do sleep 6h & wait $${!}; nginx -s reload; done & exec nginx -g "daemon off;"'
     depends_on:
       - backend
 
@@ -86,6 +98,19 @@ services:
     volumes:
       - certbot_webroot:/var/www/certbot
       - letsencrypt:/etc/letsencrypt
+
+  # Automatic renewal. Twice a day it runs `certbot renew`, which does nothing until the certificate has
+  # fewer than 30 days left (certificates last 90 days), then renews it using the same settings that
+  # were saved when the certificate was first issued. Nginx picks up the new files at its next reload.
+  # Check on it with: docker compose -f docker-compose.prod.yml logs certbot-renew
+  certbot-renew:
+    image: certbot/certbot
+    restart: unless-stopped
+    volumes:
+      - certbot_webroot:/var/www/certbot
+      - letsencrypt:/etc/letsencrypt
+    entrypoint: >-
+      /bin/sh -c 'trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot; sleep 12h & wait $${!}; done'
 
 volumes:
   pgdata:
