@@ -49,6 +49,28 @@ CORS_ALLOWED_ORIGINS = [
     if origin.strip()
 ]
 
+# HTTPS settings. They switch on whenever DEBUG is off (production: docker-compose.prod.yml forces
+# DEBUG off), and stay off in development, where the site is plain http://localhost.
+#  - SECURE_PROXY_SSL_HEADER: browsers talk HTTPS to Nginx, but Nginx talks plain HTTP to Gunicorn, so
+#    Django would think every request is insecure. Nginx (nginx/default.conf) sets X-Forwarded-Proto
+#    on every request it passes on, overwriting anything a visitor sends, and only the HTTPS block
+#    passes requests on (port 80 just redirects). So this header can be trusted.
+#  - The two *_COOKIE_SECURE settings tell browsers to send the admin's session cookie and the CSRF
+#    cookie over HTTPS only.
+#  - SECURE_HSTS_SECONDS sends "Strict-Transport-Security": after one visit, the browser refuses to
+#    use plain HTTP for this site for that many seconds. It starts at one day; raise it (for example
+#    to 31536000, a year) once HTTPS has proven stable. Subdomains and preloading stay off because
+#    weatherdex.duckdns.org is a shared DuckDNS domain, not ours alone.
+#  - There is no SECURE_SSL_REDIRECT: Nginx already redirects HTTP to HTTPS before a request reaches
+#    Django, and a second redirect here could loop if the proxy header were ever missing.
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 86400
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+    SECURE_HSTS_PRELOAD = False
+
 AUTH_USER_MODEL = 'users_app.User'
 
 

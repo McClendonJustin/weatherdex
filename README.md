@@ -10,7 +10,7 @@ It exists because Pokémon GO boosts different move types in different weather, 
 best team by hand for every outing is tedious. This is a personal project for Code Platoon's software
 engineering program.
 
-- **Live site:** [LIVE URL: add the HTTPS address once it exists]
+- **Live site:** https://weatherdex.duckdns.org
 - **Video presentation:** [VIDEO LINK: add the hosted presentation URL]
 
 ## What you can do
@@ -64,7 +64,8 @@ PokéAPI is down, only the height and weight line on a Pokémon page is missing.
 | **Redis 8** | A fast memory (a "cache") for answers from Open-Meteo and PokéAPI, so repeated lookups take milliseconds instead of a network trip. |
 | **requests** | The Python library Django uses to call the outside APIs. |
 | **Gunicorn** | Runs Django in production. Django's own development server isn't safe for real traffic. |
-| **Nginx** | Production's public front door: serves the built React site, forwards `/api` and `/admin` to Django, and limits how fast login and similar requests can be repeated. |
+| **Nginx** | Production's public front door: handles HTTPS (and redirects plain HTTP to it), serves the built React site, forwards `/api` and `/admin` to Django, and limits how fast login and similar requests can be repeated. |
+| **Certbot** and **Let's Encrypt** | Production only: Let's Encrypt issues the free HTTPS certificate, and Certbot fetches it and renews it automatically before it expires. |
 | **Docker Compose** | Starts all of the above together, each in its own container. |
 
 **What happens when you open an expedition.** The React page asks the API (`GET /api/v1/expeditions/5/`)
@@ -239,7 +240,7 @@ Run Docker commands from `server/`, and npm commands from `client/`.
 |---|---|
 | Start the API stack | `docker compose up -d --build` |
 | Watch the API's log | `docker compose logs -f backend` |
-| Run all backend tests (118) | `docker compose exec -T backend python manage.py test` |
+| Run all backend tests (124) | `docker compose exec -T backend python manage.py test` |
 | Run one app's tests | `docker compose exec -T backend python manage.py test teams_app` |
 | Apply new migrations | `docker compose exec backend python manage.py migrate` |
 | Create migrations after changing a model | `docker compose exec backend python manage.py makemigrations` |
@@ -294,31 +295,77 @@ A few choices worth knowing about:
 ## Deployment
 
 The production stack is `server/docker-compose.prod.yml`. Compared with development: only Nginx is
-reachable from outside (port 80); the database, Redis and Gunicorn publish no ports; the source
-folder isn't mounted; `DEBUG` is forced off; and every service restarts after a crash or reboot.
-Nginx serves the built React site and forwards `/api` and `/admin` to Django, so the site and API
-share one address.
+reachable from outside (ports 80 and 443); the database, Redis and Gunicorn publish no ports; the
+source folder isn't mounted; `DEBUG` is forced off; and every service restarts after a crash or
+reboot. Nginx serves the built React site and forwards `/api` and `/admin` to Django, so the site and
+API share one address. Port 80 only redirects to HTTPS on port 443.
 
-On an AWS EC2 server (Ubuntu with Docker and Docker Compose installed, and the security group open
-on port 80, plus SSH from your own address only):
+### What you need before the first deploy
+- An AWS EC2 server (Ubuntu) with Docker and Docker Compose installed.
+- An **Elastic IP** (a fixed public address) attached to the server, so the address survives restarts.
+- A free **DuckDNS** name (here `weatherdex.duckdns.org`) pointing at that Elastic IP. Check it with
+  `nslookup weatherdex.duckdns.org`.
+- The server's security group open for **80** and **443** from anywhere, and SSH (22) from your own
+  address only.
 
+### First deploy
 ```bash
 git clone https://github.com/McClendonJustin/weatherdex.git
 cd weatherdex/server
 cp .env.example .env          # then fill it in with NEW secrets generated on the server
+```
+
+In the server's `.env`, set `ALLOWED_HOSTS` to include your domain, for example
+`ALLOWED_HOSTS=localhost,127.0.0.1,weatherdex.duckdns.org`. Make fresh secrets there; never copy the
+ones from your development `.env`. Then get the HTTPS certificate. Nginx can't start without one,
+and Certbot needs Nginx running to prove you own the domain, so the first time you start Nginx with a
+throwaway placeholder certificate and then swap in the real one:
+
+```bash
+# 1. Make a placeholder certificate so Nginx can start
+docker compose -f docker-compose.prod.yml run --rm --entrypoint sh certbot -c \
+  'mkdir -p /etc/letsencrypt/live/weatherdex && openssl req -x509 -nodes -newkey rsa:2048 -days 1 \
+   -keyout /etc/letsencrypt/live/weatherdex/privkey.pem \
+   -out /etc/letsencrypt/live/weatherdex/fullchain.pem -subj "/CN=localhost"'
+
+# 2. Start everything
 docker compose -f docker-compose.prod.yml up -d --build
+
+# 3. Remove the placeholder, then ask Let's Encrypt for the real certificate.
+#    (Add --staging for a practice run first: it makes a fake certificate and uses up no real limits.)
+docker compose -f docker-compose.prod.yml run --rm --entrypoint sh certbot -c 'rm -rf /etc/letsencrypt/live/weatherdex'
+docker compose -f docker-compose.prod.yml run --rm certbot certonly \
+  --webroot -w /var/www/certbot -d weatherdex.duckdns.org \
+  --email YOUR_EMAIL --agree-tos --no-eff-email --cert-name weatherdex
+
+# 4. Make Nginx load the real certificate, then load the Pokémon
+docker compose -f docker-compose.prod.yml exec nginx nginx -s reload
 docker compose -f docker-compose.prod.yml exec backend python manage.py loaddata pokemon
 docker compose -f docker-compose.prod.yml exec backend python manage.py import_pokemon
 ```
 
-- In the server's `.env`, set `ALLOWED_HOSTS` to the server's domain or address. Make fresh secrets
-  there. Never copy the ones from your development `.env`.
+Replace `YOUR_EMAIL` with your own address; Let's Encrypt only uses it for expiry warnings. If you
+used `--staging`, run the `certonly` command again without it and add `--force-renewal`.
+
+### Certificate renewal
+Let's Encrypt certificates last 90 days. The `certbot-renew` container checks twice a day and renews
+once fewer than 30 days remain, and Nginx reloads itself every 6 hours to pick up the new files, so
+nothing needs doing by hand. To check:
+- `docker compose -f docker-compose.prod.yml run --rm certbot certificates` shows the expiry date.
+- `docker compose -f docker-compose.prod.yml run --rm certbot renew --dry-run` tests renewal end to
+  end without changing anything.
+- Don't delete the `letsencrypt` Docker volume; it holds the certificate and the renewal settings.
+
+### Everyday notes
 - The container's start-up script applies migrations and gathers the admin's static files by itself,
   so there is no separate `migrate` step in production.
 - To update: `git pull`, then `docker compose -f docker-compose.prod.yml up -d --build`. The Nginx
   settings and the React build are baked into the Nginx image, so a rebuild is what puts a front-end
-  change live.
-- Quick health check: `curl http://localhost/api/v1/pokemon/` on the server should return JSON.
+  change live. If you change `.env`, also run
+  `docker compose -f docker-compose.prod.yml up -d --force-recreate backend` so Django rereads it.
+- Quick health check: `curl https://weatherdex.duckdns.org/api/v1/pokemon/` should return JSON, and
+  `curl -I http://weatherdex.duckdns.org/` should answer `301` with a `Location` that starts with
+  `https://`.
 
 ## Security notes
 
@@ -335,6 +382,12 @@ docker compose -f docker-compose.prod.yml exec backend python manage.py import_p
   live height and weight lookup (`pokemon/<id>/stats/`) allows about 60 a minute, so nobody can
   hammer PokéAPI through this server. Beyond that the answer is `429 Too Many Requests` with a short
   JSON message. Development doesn't go through Nginx, so it has no limits.
+- **HTTPS.** Production uses a free Let's Encrypt certificate. Plain-HTTP requests are redirected to
+  HTTPS, only TLS 1.2 and 1.3 are accepted, and Django sends a `Strict-Transport-Security` (HSTS)
+  header, which tells browsers to use HTTPS only for this site. It also marks the admin's cookies as
+  HTTPS-only and trusts Nginx's `X-Forwarded-Proto` header to know a request arrived securely. These
+  switch on whenever `DEBUG` is off, so development over plain `http://localhost` is unaffected. That
+  matters most because login tokens and passwords travel in requests.
 - **Production hardening.** `DEBUG` is off, the database and Redis aren't reachable from outside,
   Nginx answers 404 for hidden files such as `.env` and `.git`, and request bodies are capped at 1 MB.
 
