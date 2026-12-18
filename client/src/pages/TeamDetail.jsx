@@ -5,6 +5,7 @@ import ConfirmDialog from '../components/ConfirmDialog'
 import ErrorMessage from '../components/ErrorMessage'
 import FavoriteButton from '../components/FavoriteButton'
 import Modal from '../components/Modal'
+import MemberEditModal from '../components/MemberEditModal'
 import MoveDots from '../components/MoveDots'
 import PokemonTile from '../components/PokemonTile'
 import Spinner from '../components/Spinner'
@@ -27,6 +28,7 @@ export default function TeamDetail() {
   const [draftName, setDraftName] = useState('')
   const [pickSlot, setPickSlot] = useState(null) // the empty slot the roster picker is filling, or null when closed
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [editing, setEditing] = useState(null) // the team member whose move types are being edited, or null when closed
 
   if (loading) return <Spinner label="Loading team…" />
   if (error) {
@@ -162,9 +164,9 @@ export default function TeamDetail() {
       {message && <div className="mt-4"><ErrorMessage>{message}</ErrorMessage></div>}
 
       <div className="mt-6">
-        <TeamGrid members={team.members} onAdd={setPickSlot} onRemove={removeMember} />
+        <TeamGrid members={team.members} onAdd={setPickSlot} onRemove={removeMember} onEdit={setEditing} />
       </div>
-      <p className="mt-3 text-xs text-slate-500">Each change is saved as you make it.</p>
+      <p className="mt-3 text-xs text-slate-500">Each change is saved as you make it. Click a Pokémon to change its move types.</p>
 
       <Modal open={pickSlot !== null} onClose={() => setPickSlot(null)} width="44rem">
         <div className="p-5">
@@ -190,6 +192,8 @@ export default function TeamDetail() {
           )}
         </div>
       </Modal>
+
+      <MemberEditModal member={editing} onClose={() => setEditing(null)} onSaved={refresh} />
 
       <ConfirmDialog
         open={confirmDelete}

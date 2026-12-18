@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import Pokemon
-from .pokeapi import PokeApiError, get_measurements
+from .pokeapi import PokeApiError, get_evolution_line, get_measurements
 from .serializers import PokemonDetailSerializer, PokemonSummarySerializer
 
 
@@ -82,3 +82,37 @@ class PokemonStats(APIView):
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
         return Response({"pokedex_id": pokemon.pokedex_id, **measurements})
+
+
+# GET /api/v1/pokemon/<id>/evolutions/
+# The Pokémon's evolution family for the details page: {"evolutions": [{pokedex_id, name, image,
+# depth}, ...]} in the order the page draws them (see _flatten_chain in pokeapi.py). The family
+# comes live from PokéAPI (cached in Redis); names and pictures come from our own table, and a
+# member we don't have is left out. A Pokémon that doesn't evolve gets an empty list, so the page
+# can leave the section out. 404 if the Pokémon isn't in our table (PokéAPI is not called), 503
+# with {"detail": message, "reason": code} if PokéAPI can't be reached or answers badly.
+class PokemonEvolutions(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def get(self, request, pk):
+        pokemon = get_object_or_404(Pokemon, pk=pk)
+        try:
+            line = get_evolution_line(pokemon.pokedex_id)
+        except PokeApiError as error:
+            return Response(
+                {"detail": error.message, "reason": error.reason},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+        ours = Pokemon.objects.in_bulk([member["pokedex_id"] for member in line])
+        evolutions = [
+            {
+                "pokedex_id": member["pokedex_id"],
+                "name": ours[member["pokedex_id"]].name,
+                "image": ours[member["pokedex_id"]].image_detail_url,
+                "depth": member["depth"],
+            }
+            for member in line
+            if member["pokedex_id"] in ours
+        ]
+        return Response({"evolutions": evolutions if len(evolutions) > 1 else []})

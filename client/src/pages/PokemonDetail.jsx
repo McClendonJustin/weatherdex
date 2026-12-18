@@ -1,6 +1,7 @@
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useAuth } from '../auth/useAuth'
 import ErrorMessage from '../components/ErrorMessage'
+import EvolutionChain from '../components/EvolutionChain'
 import PokemonNav from '../components/PokemonNav'
 import RosterPanel from '../components/RosterPanel'
 import Spinner from '../components/Spinner'
@@ -89,6 +90,8 @@ export default function PokemonDetail() {
           {pokemon.description && (
             <p className="mt-5 max-w-prose leading-relaxed text-slate-700">{pokemon.description}</p>
           )}
+
+          <EvolutionChain id={pokemon.pokedex_id} />
 
           {!user && (
             <div className="mt-6 rounded-2xl bg-sky-50 p-5 ring-1 ring-sky-100">

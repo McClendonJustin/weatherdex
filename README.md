@@ -17,7 +17,7 @@ engineering program.
 
 **Without an account**
 - Search the whole Pokédex (all 1,025 Pokémon) by name or number.
-- Open a Pokémon to see its category, types, description, artwork, height and weight.
+- Open a Pokémon to see its category, types, description, artwork, height and weight, and its evolution family (click any picture to jump to it).
 - See the home page feed: the five most recently completed expeditions from all trainers (city and
   state only).
 
@@ -42,14 +42,14 @@ answers.
 |---|---|---|
 | **Open-Meteo Geocoding** (open-meteo.com) | Turns "Nashville, Tennessee" into coordinates and a timezone when you create or edit an expedition. | A found city for 30 days (a city that wasn't found is never cached). |
 | **Open-Meteo Forecast** (open-meteo.com) | Gives the hourly forecast for those coordinates. The app turns the weather code and wind speed at your expedition time into one Pokémon GO weather condition. | 30 minutes. |
-| **PokéAPI** (pokeapi.co) | Two jobs. **Once, at setup:** the `import_pokemon` command copies every Pokémon's name, types, category and description into our PostgreSQL database (so search and recommendations don't need the internet). **Live, on every Pokémon page:** `GET /api/v1/pokemon/<id>/stats/` asks PokéAPI for the Pokémon's height and weight. | Height and weight for 7 days. |
+| **PokéAPI** (pokeapi.co) | Two jobs. **Once, at setup:** the `import_pokemon` command copies every Pokémon's name, types, category and description into our PostgreSQL database (so search and recommendations don't need the internet). **Live, on every Pokémon page:** `GET /api/v1/pokemon/<id>/stats/` asks PokéAPI for the Pokémon's height and weight, and `GET /api/v1/pokemon/<id>/evolutions/` asks it for the Pokémon's evolution family. | Height and weight for 7 days; evolution families for 30 days. |
 
 The idea behind the split: store what the app searches and filters on, and fetch live what it only
 displays. The Pokémon artwork is not an API. The browser loads each picture straight from
 Pokémon.com's image files, and none are stored here.
 
 If Redis is down, the app still works: it logs a warning and asks the outside services directly. If
-PokéAPI is down, only the height and weight line on a Pokémon page is missing.
+PokéAPI is down, only the height and weight line and the evolution pictures on a Pokémon page are missing.
 
 ## How the pieces fit together
 
@@ -106,7 +106,7 @@ weatherdex/
 ├── server/                    # The Django API and everything Docker needs. Run Docker commands here.
 │   ├── task_api/              # Django project: settings.py, root urls.py, shared test helpers
 │   ├── users_app/             # Accounts: register, login, logout, profile
-│   ├── pokemon_app/           # The Pokémon table, search, PokéAPI import and the live stats call
+│   ├── pokemon_app/           # The Pokémon table, search, PokéAPI import and the live stats and evolutions calls
 │   ├── roster_app/            # The Pokémon a trainer owns, with move types
 │   ├── teams_app/             # Teams, members and slots
 │   ├── expeditions_app/       # Expeditions, weather lookups, the recommender, the public feed
@@ -240,7 +240,7 @@ Run Docker commands from `server/`, and npm commands from `client/`.
 |---|---|
 | Start the API stack | `docker compose up -d --build` |
 | Watch the API's log | `docker compose logs -f backend` |
-| Run all backend tests (124) | `docker compose exec -T backend python manage.py test` |
+| Run all backend tests (141) | `docker compose exec -T backend python manage.py test` |
 | Run one app's tests | `docker compose exec -T backend python manage.py test teams_app` |
 | Apply new migrations | `docker compose exec backend python manage.py migrate` |
 | Create migrations after changing a model | `docker compose exec backend python manage.py makemigrations` |
@@ -266,6 +266,7 @@ their own roster, teams and expeditions: someone else's id gives a 404.
 | **Pokémon** (public) | `GET pokemon/?search=&page=` | Search, 20 per page. |
 | | `GET pokemon/<id>/` | One Pokémon's details. |
 | | `GET pokemon/<id>/stats/` | Height and weight, fetched live from PokéAPI. |
+| | `GET pokemon/<id>/evolutions/` | The evolution family in drawing order (empty if it doesn't evolve), fetched live from PokéAPI. |
 | **Roster** | `GET`, `POST roster/` | List your roster, add a Pokémon. |
 | | `GET`, `PATCH`, `DELETE roster/<id>/` | Read, change the move types of, or remove an entry. |
 | **Teams** | `GET`, `POST teams/` | List your teams, create one. |
@@ -379,8 +380,8 @@ nothing needs doing by hand. To check:
   trainer.
 - **Rate limits (production, in Nginx).** Login and register share about 10 requests a minute per
   IP address; creating an expedition and refreshing its weather share about 30 a minute; and the
-  live height and weight lookup (`pokemon/<id>/stats/`) allows about 60 a minute, so nobody can
-  hammer PokéAPI through this server. Beyond that the answer is `429 Too Many Requests` with a short
+  live PokéAPI lookups (`pokemon/<id>/stats/` and `pokemon/<id>/evolutions/`, sharing one allowance)
+  allow about 60 a minute, so nobody can hammer PokéAPI through this server. Beyond that the answer is `429 Too Many Requests` with a short
   JSON message. Development doesn't go through Nginx, so it has no limits.
 - **HTTPS.** Production uses a free Let's Encrypt certificate. Plain-HTTP requests are redirected to
   HTTPS, only TLS 1.2 and 1.3 are accepted, and Django sends a `Strict-Transport-Security` (HSTS)

@@ -3,8 +3,9 @@ import { Link } from 'react-router'
 // One Pokémon as a small card: picture, name and Pokédex number. It is a link when given `to`, a
 // button when given `onClick` (used in pickers), and a plain card otherwise. `children` shows under
 // the number (move-type dots, score bars). `onRemove` adds a small ✕ in the corner. `disabled` greys
-// it out. size="sm" is the compact version used in rows of six.
-export default function PokemonTile({ pokemon, size = 'md', to, onClick, onRemove, disabled = false, children }) {
+// it out. size="sm" is the compact version used in rows of six. `onEdit` (with a plain card) makes the
+// card's body a button, e.g. to open the team member's edit pop-up; the ✕ stays its own separate button.
+export default function PokemonTile({ pokemon, size = 'md', to, onClick, onRemove, onEdit, disabled = false, children }) {
   const small = size === 'sm'
   const classes = `relative block w-full rounded-xl bg-white p-2 text-center shadow-sm ring-1 ring-slate-200 transition hover:ring-sky-300 ${disabled ? 'pointer-events-none opacity-40' : ''}`
   const body = (
@@ -33,7 +34,18 @@ export default function PokemonTile({ pokemon, size = 'md', to, onClick, onRemov
   }
   return (
     <div className={classes}>
-      {body}
+      {onEdit ? (
+        <button
+          type="button"
+          onClick={onEdit}
+          aria-label={`Edit ${pokemon.name}’s move types`}
+          className="block w-full rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+        >
+          {body}
+        </button>
+      ) : (
+        body
+      )}
       {onRemove && (
         <button
           type="button"

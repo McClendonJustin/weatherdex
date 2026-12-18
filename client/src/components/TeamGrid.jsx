@@ -23,15 +23,22 @@ function EmptySlot({ onClick }) {
 
 // The six slots of a team. `members` come from the API (each has a slot 1-6 and a pokemon). Pass
 // onAdd(slot) to make empty slots clickable and onRemove(member) to show ✕ buttons; leave both out
-// for a read-only row (the Teams list). size="sm" is the compact version. Pass `boosted` (the move types
+// for a read-only row (the Teams list). Pass onEdit(member) to make each Pokémon clickable (the Team page
+// opens its move-type pop-up). size="sm" is the compact version. Pass `boosted` (the move types
 // the weather boosts) to show each Pokémon's weather score bars under its move-type dots.
-export default function TeamGrid({ members, onAdd, onRemove, size = 'md', boosted }) {
+export default function TeamGrid({ members, onAdd, onRemove, onEdit, size = 'md', boosted }) {
   const slots = Array.from({ length: TEAM_SIZE }, (_, i) => members.find((m) => m.slot === i + 1) ?? null)
   return (
     <div className="grid grid-cols-3 gap-2 sm:gap-3 md:grid-cols-6">
       {slots.map((member, i) =>
         member ? (
-          <PokemonTile key={member.id} pokemon={member.pokemon} size={size} onRemove={onRemove ? () => onRemove(member) : undefined}>
+          <PokemonTile
+            key={member.id}
+            pokemon={member.pokemon}
+            size={size}
+            onRemove={onRemove ? () => onRemove(member) : undefined}
+            onEdit={onEdit ? () => onEdit(member) : undefined}
+          >
             <MoveDots fast={member.move_fast_type} charged={member.move_charged_type} />
             {boosted && <ScoreBars fast={member.move_fast_type} charged={member.move_charged_type} boosted={boosted} />}
           </PokemonTile>
