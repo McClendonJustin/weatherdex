@@ -3,6 +3,7 @@ import { useAuth } from '../auth/useAuth'
 import ErrorMessage from '../components/ErrorMessage'
 import FeedCard from '../components/FeedCard'
 import HomeExpeditions from '../components/HomeExpeditions'
+import OnboardingSteps from '../components/OnboardingSteps'
 import Spinner from '../components/Spinner'
 import useGet from '../hooks/useGet'
 
@@ -15,7 +16,8 @@ const STEPS = [
 
 // The home page. Signed-out visitors get the hero, the three steps and the public community feed
 // (GET /api/v1/expeditions/feed/). Signed-in trainers get a short greeting above the same feed;
-// their own upcoming and previous expeditions (HomeExpeditions) show between the greeting and the feed.
+// the getting-started steps (OnboardingSteps) and their own upcoming and previous expeditions
+// (HomeExpeditions) show between the greeting and the feed.
 export default function Home() {
   const { user } = useAuth()
   const { data: feed, error, loading } = useGet('/v1/expeditions/feed/')
@@ -64,6 +66,7 @@ export default function Home() {
         </>
       )}
 
+      {user && <OnboardingSteps />}
       {user && <HomeExpeditions />}
 
       <section className="mt-12">

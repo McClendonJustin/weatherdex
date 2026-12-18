@@ -9,7 +9,7 @@ import Recommendations from '../components/Recommendations'
 import SourceChip from '../components/SourceChip'
 import Spinner from '../components/Spinner'
 import TeamGrid from '../components/TeamGrid'
-import TypeBadge from '../components/TypeBadge'
+import WeatherHero from '../components/WeatherHero'
 import useAction from '../hooks/useAction'
 import useGet from '../hooks/useGet'
 import { parseApiError } from '../lib/errors'
@@ -234,35 +234,34 @@ export default function ExpeditionDetail() {
       {message && !confirmDelete && <div className="mt-4"><ErrorMessage>{message}</ErrorMessage></div>}
 
       <div className="mt-6 space-y-6">
-        <Panel
-          title="Weather"
-          right={!past && weather && <button className={`${btn.secondary} !px-3 !py-1 !text-xs`} onClick={refreshWeather} disabled={busy}>↻ Refresh weather</button>}
-        >
-          {weather ? (
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-              <div className="flex items-center gap-3">
-                <span className="text-5xl">{weather.icon}</span>
-                <div>
-                  <div className="text-2xl font-extrabold">{weather.label}</div>
-                  <div className="text-xs text-slate-500">Forecast for {formatWhen(expedition.time)}</div>
-                </div>
+        {weather ? (
+          <WeatherHero
+            condition={expedition.weather_condition}
+            eyebrow={`Forecast for ${formatWhen(expedition.time)}`}
+            corner={
+              !past && (
+                <button
+                  className="shrink-0 rounded-lg bg-white/85 px-3 py-1 text-xs font-semibold text-slate-800 shadow-sm hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60"
+                  onClick={refreshWeather}
+                  disabled={busy}
+                >
+                  ↻ Refresh weather
+                </button>
+              )
+            }
+          />
+        ) : (
+          <Panel title="Weather">
+            {past ? (
+              <p className="text-sm text-slate-500">No forecast was saved for this expedition.</p>
+            ) : (
+              <div role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">
+                <b>We couldn’t get the forecast.</b> Your expedition is saved; try again in a moment.
+                <div className="mt-3"><button className={btn.primary} onClick={refreshWeather} disabled={busy}>{busy ? 'Trying…' : 'Try again'}</button></div>
               </div>
-              <div>
-                <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Boosted move types</div>
-                <div className="flex gap-1.5">
-                  {weather.boosted.map((t) => <TypeBadge key={t} type={t} className="!px-3 !py-1 !text-sm" />)}
-                </div>
-              </div>
-            </div>
-          ) : past ? (
-            <p className="text-sm text-slate-500">No forecast was saved for this expedition.</p>
-          ) : (
-            <div role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">
-              <b>We couldn’t get the forecast.</b> Your expedition is saved; try again in a moment.
-              <div className="mt-3"><button className={btn.primary} onClick={refreshWeather} disabled={busy}>{busy ? 'Trying…' : 'Try again'}</button></div>
-            </div>
-          )}
-        </Panel>
+            )}
+          </Panel>
+        )}
 
         <Panel
           title={past ? 'Team that went' : 'Your team'}

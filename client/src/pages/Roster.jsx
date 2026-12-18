@@ -7,8 +7,13 @@ import useGet from '../hooks/useGet'
 import { btn, inputCls } from '../lib/styles'
 import { TYPE_LIST, cap } from '../lib/types'
 
+// Circle colors for duplicate numbers; each species that has duplicates gets the next color in the list
+// (written out in full so Tailwind sees the class names). All are dark enough for white numbers.
+const DUPE_COLORS = ['bg-rose-600', 'bg-sky-600', 'bg-emerald-600', 'bg-amber-700', 'bg-violet-600', 'bg-teal-700', 'bg-fuchsia-600', 'bg-indigo-600']
+
 // One Pokémon the trainer owns. Clicking opens its details page in "update or remove" mode.
-// `dupe` marks a species that appears more than once (duplicates are allowed).
+// `dupe` is { number, color } when the trainer owns this species more than once (duplicates are allowed):
+// a small colored circle with the number is shown next to the name. It is null for a species owned once.
 function RosterCard({ entry, dupe }) {
   const { pokemon } = entry
   const move = (label, type) => (
@@ -25,7 +30,15 @@ function RosterCard({ entry, dupe }) {
       <img src={pokemon.image} alt={pokemon.name} loading="lazy" className="mx-auto h-28 w-full object-contain" />
       <div className="mt-1 text-sm font-semibold">
         {pokemon.name}
-        {dupe && <span className="ml-1 text-xs font-medium text-slate-400">(dupe)</span>}
+        {dupe && (
+          <span
+            title={`Copy ${dupe.number} of ${pokemon.name}`}
+            aria-label={`Copy ${dupe.number}`}
+            className={`ml-1.5 inline-grid h-5 min-w-5 place-items-center rounded-full px-1 align-middle text-[11px] font-bold text-white ${dupe.color}`}
+          >
+            {dupe.number}
+          </span>
+        )}
       </div>
       <div className="text-[11px] text-slate-400">No. {entry.pokedex_id}</div>
       <dl className="mt-2 space-y-1 text-left text-[11px]">
@@ -52,9 +65,21 @@ export default function Roster() {
     )
   }
 
-  // How many entries each species has, so duplicates can be labelled.
+  // Work out the duplicate circles from the whole roster (not the filtered list, so filtering never
+  // renumbers anything): count each species, then give every copy of a species owned more than once
+  // its number (1, 2, 3 in roster order) and that species' color. Deleting a copy renumbers the rest
+  // on the next load because the roster is fetched again.
   const perSpecies = {}
   for (const e of roster) perSpecies[e.pokedex_id] = (perSpecies[e.pokedex_id] || 0) + 1
+  const colorOf = {}
+  const copySoFar = {}
+  const dupeOf = new Map()
+  for (const e of roster) {
+    if (perSpecies[e.pokedex_id] < 2) continue
+    colorOf[e.pokedex_id] ??= DUPE_COLORS[Object.keys(colorOf).length % DUPE_COLORS.length]
+    copySoFar[e.pokedex_id] = (copySoFar[e.pokedex_id] || 0) + 1
+    dupeOf.set(e.id, { number: copySoFar[e.pokedex_id], color: colorOf[e.pokedex_id] })
+  }
 
   const shown = roster.filter(
     (e) =>
@@ -104,7 +129,7 @@ export default function Roster() {
           {shown.length ? (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
               {shown.map((e) => (
-                <RosterCard key={e.id} entry={e} dupe={perSpecies[e.pokedex_id] > 1} />
+                <RosterCard key={e.id} entry={e} dupe={dupeOf.get(e.id) ?? null} />
               ))}
             </div>
           ) : (

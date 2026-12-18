@@ -5,6 +5,7 @@ import { useAuth } from '../auth/useAuth'
 import ErrorMessage from '../components/ErrorMessage'
 import Modal from '../components/Modal'
 import { parseApiError } from '../lib/errors'
+import { setStepsHidden, stepsHidden } from '../lib/onboarding'
 import { btn, inputCls } from '../lib/styles'
 import { useToast } from '../toast/useToast'
 
@@ -46,6 +47,7 @@ export default function Profile() {
   const [deleteError, setDeleteError] = useState('')
   const [busy, setBusy] = useState('') // which request is running: 'name', 'password' or 'delete'
   const accountDeleted = useRef(false)
+  const [stepsOff, setStepsOff] = useState(() => stepsHidden(user)) // did they pick "Do not show again" on Home?
 
   // After the account is deleted we navigate home, and only forget the login once this page has actually
   // left the screen. Clearing it sooner would let the signed-in-only route guard bounce us to /sign-in.
@@ -144,6 +146,16 @@ export default function Profile() {
               <dd className="font-medium">{user.rosters?.length ?? 0} Pokémon · {user.teams?.length ?? 0} teams</dd>
             </div>
           </dl>
+        </Card>
+
+        <Card title="Getting-started steps" sub="The short checklist on the Home page that points you to your roster, an expedition and a team.">
+          {stepsOff ? (
+            <button className={btn.secondary} onClick={() => { setStepsHidden(user, false); setStepsOff(false); toast('Steps will show on Home again') }}>
+              Show the steps on Home again
+            </button>
+          ) : (
+            <p className="text-sm text-slate-600">They are turned on. Use “Do not show again” on the Home page to hide them.</p>
+          )}
         </Card>
 
         <Card title="Trainer name" sub="Shown on the community feed. 5 or more letters, numbers, - or _.">
