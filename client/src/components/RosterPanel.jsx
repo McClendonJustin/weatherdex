@@ -20,6 +20,9 @@ function Editor({ pokemon, entry, copies, teamNames, reload }) {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [confirmRemove, setConfirmRemove] = useState(false)
+  // Adding a Pokémon the trainer already owns (no entry open): the header box says so instead of the
+  // usual "Add ... to your roster" heading and explanation, and links to each copy to edit it.
+  const ownsOthers = !entry && copies.length > 0
 
   // Runs an API call, shows any error, and always un-busies the buttons afterwards.
   const run = async (action) => {
@@ -63,13 +66,28 @@ function Editor({ pokemon, entry, copies, teamNames, reload }) {
   return (
     <section className="mt-8 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-bold">{entry ? `Your ${pokemon.name}` : `Add ${pokemon.name} to your roster`}</h2>
-          <p className="text-sm text-slate-500">
-            Pick the move type of its fast and charged move. They decide how well it scores in each weather. Optional,
-            and you can change them later.
-          </p>
-        </div>
+        {ownsOthers ? (
+          <div className="rounded-lg bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
+            You already own {copies.length} {pokemon.name}. You can add another, or edit one:{' '}
+            {copies.map((c, i) => (
+              <span key={c.id}>
+                {i > 0 && ', '}
+                <Link to={`/pokemon/${pokemon.pokedex_id}?roster=${c.id}`} className="font-semibold underline">
+                  #{i + 1}
+                </Link>{' '}
+                ({[c.move_fast_type, c.move_charged_type].filter(Boolean).join(' / ') || 'no moves set'})
+              </span>
+            ))}
+          </div>
+        ) : (
+          <div>
+            <h2 className="text-lg font-bold">{entry ? `Your ${pokemon.name}` : `Add ${pokemon.name} to your roster`}</h2>
+            <p className="text-sm text-slate-500">
+              Pick the move type of its fast and charged move. They decide how well it scores in each weather. Optional,
+              and you can change them later.
+            </p>
+          </div>
+        )}
         {entry && (
           <p className="text-sm text-slate-500">
             On teams:{' '}
@@ -86,21 +104,6 @@ function Editor({ pokemon, entry, copies, teamNames, reload }) {
           </p>
         )}
       </div>
-
-      {!entry && copies.length > 0 && (
-        <div className="mb-5 rounded-lg bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-100">
-          You already own {copies.length} {pokemon.name}. You can add another, or edit one:{' '}
-          {copies.map((c, i) => (
-            <span key={c.id}>
-              {i > 0 && ', '}
-              <Link to={`/pokemon/${pokemon.pokedex_id}?roster=${c.id}`} className="font-semibold underline">
-                #{i + 1}
-              </Link>{' '}
-              ({[c.move_fast_type, c.move_charged_type].filter(Boolean).join(' / ') || 'no moves set'})
-            </span>
-          ))}
-        </div>
-      )}
 
       {message && <div className="mb-4"><ErrorMessage>{message}</ErrorMessage></div>}
 

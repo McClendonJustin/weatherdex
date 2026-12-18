@@ -4,8 +4,8 @@ import TeamGrid from './TeamGrid'
 import WeatherHero from './WeatherHero'
 import { formatWhen } from '../lib/format'
 
-// One of the trainer's own expeditions on the list page: a weather-colored block on top (where, when,
-// the weather and its boosted move types, see WeatherHero) and the team below on white.
+// One of the trainer's own expeditions on the Home and Expeditions pages: a weather-colored block on top (where, when,
+// the weather, see WeatherHero) and the team below on white.
 // `team` is the full team object (the list API only gives the team's id, so the page looks it up).
 // `past` picks the Previous/Upcoming label. `deleteMode` shows the red ✕ in the corner, which calls onDelete.
 export default function ExpeditionCard({ expedition, team, past, deleteMode, onDelete }) {
@@ -24,6 +24,7 @@ export default function ExpeditionCard({ expedition, team, past, deleteMode, onD
 
       <WeatherHero
         condition={expedition.weather_condition}
+        boosted={false}
         rounded="rounded-t-2xl"
         eyebrow={<h3>{expedition.city}, {expedition.state} · {formatWhen(expedition.time)}</h3>}
         corner={

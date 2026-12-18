@@ -6,9 +6,10 @@ import WeatherIcon from './WeatherIcon'
 // place and time), the weather's icon and name, and the move types it boosts, on a background colored
 // for that weather (the colors live in lib/weather.js) with a faint giant icon in the corner. `corner`
 // is an optional small element at the top right (a label or a button). `rounded` lets the expedition
-// card round only the top corners. With no forecast yet it turns grey and just says so.
-// Used by ExpeditionCard (the list) and the Weather panel of pages/ExpeditionDetail.jsx.
-export default function WeatherHero({ condition, eyebrow, corner, rounded = 'rounded-2xl' }) {
+// card round only the top corners. `boosted={false}` leaves out the boosted-move-type pills (the cards
+// in lists don't need them; the expedition's own page does). With no forecast yet it turns grey and
+// just says so. Used by ExpeditionCard and FeedCard (the lists) and the Weather panel of pages/ExpeditionDetail.jsx.
+export default function WeatherHero({ condition, eyebrow, corner, rounded = 'rounded-2xl', boosted = true }) {
   const weather = WEATHER[condition]
   const look = weather || NO_FORECAST_HERO
   return (
@@ -25,7 +26,7 @@ export default function WeatherHero({ condition, eyebrow, corner, rounded = 'rou
           {weather && <WeatherIcon condition={condition} className="h-12 w-12 shrink-0" />}
           <div className="text-4xl font-extrabold leading-tight">{weather ? weather.label : 'No forecast yet'}</div>
         </div>
-        {weather && (
+        {weather && boosted && (
           <>
             <div className={`mt-4 text-xs font-semibold uppercase tracking-wider ${look.soft}`}>Boosted move types</div>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
