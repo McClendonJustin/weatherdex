@@ -1,6 +1,7 @@
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useAuth } from '../auth/useAuth'
 import ErrorMessage from '../components/ErrorMessage'
+import PokemonNav from '../components/PokemonNav'
 import RosterPanel from '../components/RosterPanel'
 import Spinner from '../components/Spinner'
 import TypeBadge from '../components/TypeBadge'
@@ -70,6 +71,7 @@ export default function PokemonDetail() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
+      <PokemonNav id={pokemon.pokedex_id} />
       <div className="grid gap-8 md:grid-cols-[minmax(0,320px)_1fr]">
         <div className="rounded-3xl bg-gradient-to-b from-sky-50 to-white p-6 ring-1 ring-slate-200">
           <img src={pokemon.image_full} alt={pokemon.name} className="mx-auto aspect-square w-full max-w-72 object-contain" />

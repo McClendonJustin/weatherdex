@@ -28,10 +28,12 @@ export default function Header() {
   const menuRef = useRef(null)
 
   // A Pokédex number (1 to 1025) goes straight to that Pokémon's page. Anything else sends the user to
-  // /pokemon?q=..., which the search page reads.
+  // /pokemon?q=..., which the search page reads. Either way the box is emptied once the search has
+  // been sent, ready for the next one.
   const onSearch = (e) => {
     e.preventDefault()
     const q = query.trim()
+    setQuery('')
     const number = pokedexNumberFromQuery(q)
     if (number) {
       navigate(`/pokemon/${number}`)
