@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router'
 import { useAuth } from '../auth/useAuth'
 import { btn, inputCls } from '../lib/styles'
+import { pokedexNumberFromQuery } from '../lib/pokedex'
 
 // One top-bar link; NavLink tells us whether its page is the current one so we can highlight it.
 function NavItem({ to, children }) {
@@ -26,10 +27,16 @@ export default function Header() {
   const [query, setQuery] = useState('')
   const menuRef = useRef(null)
 
-  // Search sends the user to /pokemon?q=..., which the search page reads.
+  // A Pokédex number (1 to 1025) goes straight to that Pokémon's page. Anything else sends the user to
+  // /pokemon?q=..., which the search page reads.
   const onSearch = (e) => {
     e.preventDefault()
     const q = query.trim()
+    const number = pokedexNumberFromQuery(q)
+    if (number) {
+      navigate(`/pokemon/${number}`)
+      return
+    }
     navigate(q ? `/pokemon?q=${encodeURIComponent(q)}` : '/pokemon')
   }
 

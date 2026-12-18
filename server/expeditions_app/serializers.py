@@ -5,6 +5,8 @@ from rest_framework import serializers
 from django.utils import timezone
 from roster_app.models import Roster
 from pokemon_app.serializers import PokemonSummarySerializer
+from teams_app.models import Team
+from task_api.fields import OwnedPrimaryKeyRelatedField
 from .models import Expedition
 from .recommender import is_team_complete, required_team_size
 
@@ -43,6 +45,11 @@ class ExpeditionSerializer(LocalTimeMixin, ModelSerializer):
                        "for example 2026-12-18T14:00 or 2026-12-18T14:00:00.",
         },
     )
+
+    # The team chosen for the expedition (optional). Only the requesting trainer's own teams are
+    # accepted; anyone else's team id gets the same "does not exist" error as an unknown id (see
+    # task_api/fields.py). The views pass the request in as context for this.
+    team = OwnedPrimaryKeyRelatedField(queryset=Team.objects.all(), required=False, allow_null=True)
 
     # Whether the expedition's team is complete right now (6 members, or every Pokémon the
     # trainer owns if they own fewer than 6). Worked out live, so it turns False if a team

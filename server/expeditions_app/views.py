@@ -108,22 +108,16 @@ class ExpeditionsListCreate(APIView):
             status=status.HTTP_200_OK
         )
 
-    # Creates an expedition. In order: validate the fields; check the team belongs to the user;
-    # geocode the city and state (400 if unknown, 503 and nothing saved if the geocoder is down);
-    # convert the typed local time to UTC and check the 7-day window; fetch the weather; save.
+    # Creates an expedition. In order: validate the fields (a team that isn't the user's own is
+    # refused here, as "does not exist"); geocode the city and state (400 if unknown, 503 and
+    # nothing saved if the geocoder is down); convert the typed local time to UTC and check the
+    # 7-day window; fetch the weather; save.
     # If only the weather fetch fails, the expedition is still saved with no weather, and the
     # response's weather_status explains why so the trainer can refresh it later.
     def post(self, request):
-        serializer = ExpeditionSerializer(data=request.data)
+        serializer = ExpeditionSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
-
-        team = data.get("team")
-        if team is not None and team.user_id != request.user.id:
-            return Response(
-                {"team": ["You can only assign teams that belong to your account."]},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
 
         place, error_response = _geocode_or_error(data["city"], data["state"], "Your expedition was not saved.")
         if error_response:
@@ -190,16 +184,12 @@ class ExpeditionDetail(APIView):
         if expedition.time < timezone.now():
             return _past_expedition_response()
 
-        serializer = ExpeditionSerializer(expedition, data=request.data, partial=True)
+        # The request goes in as context so the team field accepts only this trainer's own teams.
+        serializer = ExpeditionSerializer(
+            expedition, data=request.data, partial=True, context={"request": request}
+        )
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
-
-        new_team = data.get("team")
-        if new_team is not None and new_team.user_id != request.user.id:
-            return Response(
-                {"team": ["You can only assign teams that belong to your account."]},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
 
         save_kwargs = {}
         latitude, longitude = expedition.latitude, expedition.longitude

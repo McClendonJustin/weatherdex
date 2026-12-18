@@ -50,6 +50,44 @@ class TeamTests(APITestCase):
             self.assertEqual(response.status_code, 400, label)
         self.assertEqual(Team.objects.count(), 0)
 
+    def test_a_foreign_roster_id_looks_exactly_like_one_that_does_not_exist(self):
+        team = self.make_team(self.user, [])
+        for pk in (self.foreign.id, 999999):
+            expected = f'Invalid pk "{pk}" - object does not exist.'
+            added = self.client.post(f"/api/v1/teams/{team.id}/members/", {"roster": pk, "slot": 1}, format="json")
+            self.assertEqual(added.status_code, 400)
+            self.assertEqual(added.json(), {"roster": [expected]})
+            created = self.client.post("/api/v1/teams/", {"team_name": "x", "members": [{"roster": pk, "slot": 1}]}, format="json")
+            self.assertEqual(created.status_code, 400)
+            self.assertEqual(created.json(), {"members": {"0": {"roster": [expected]}}})
+        self.assertEqual(team.members.count(), 0)
+        self.assertEqual(Team.objects.count(), 1)
+
+    def test_the_roster_field_accepts_nothing_without_a_logged_in_request(self):
+        from django.contrib.auth.models import AnonymousUser
+        from rest_framework.test import APIRequestFactory
+        from teams_app.serializers import TeamMemberSerializer
+        anonymous = APIRequestFactory().post("/")
+        anonymous.user = AnonymousUser()
+        for context in ({}, {"request": anonymous}):
+            serializer = TeamMemberSerializer(data={"roster": self.entries[0].id, "slot": 1}, context=context)
+            self.assertFalse(serializer.is_valid())
+            self.assertIn("roster", serializer.errors)
+
+    def test_a_seventh_member_cannot_be_added_even_with_a_free_looking_slot(self):
+        team = self.make_team(self.user, self.entries[:6])
+        for slot in (1, 6, 7):
+            response = self.client.post(f"/api/v1/teams/{team.id}/members/", {"roster": self.entries[6].id, "slot": slot}, format="json")
+            self.assertEqual(response.status_code, 400)
+        self.assertEqual(team.members.count(), 6)
+
+    def test_a_trainer_can_still_use_their_own_roster_ids(self):
+        team = self.make_team(self.user, [])
+        added = self.client.post(f"/api/v1/teams/{team.id}/members/", {"roster": self.entries[0].id, "slot": 1}, format="json")
+        self.assertEqual(added.status_code, 201)
+        created = self.client.post("/api/v1/teams/", self.body(self.entries[1:3]), format="json")
+        self.assertEqual(created.status_code, 201)
+
     def test_a_team_without_members_is_allowed_but_not_complete(self):
         response = self.client.post("/api/v1/teams/", {"team_name": "Bare", "is_favorite": True}, format="json")
         self.assertEqual(response.status_code, 201)
@@ -78,7 +116,9 @@ class TeamTests(APITestCase):
         response = self.client.patch(f"/api/v1/teams/{team.id}/", {"team_name": "Renamed", "is_favorite": True}, format="json")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["team_name"], "Renamed")
-        self.assertEqual(self.client.patch(f"/api/v1/teams/{team.id}/", {"members": []}, format="json").status_code, 400)
+        refused = self.client.patch(f"/api/v1/teams/{team.id}/", {"members": []}, format="json")
+        self.assertEqual(refused.status_code, 400)
+        self.assertIn("can't be changed here", str(refused.json()))
 
     def test_complete_follows_the_roster_size(self):
         # Owning exactly 3 Pokémon: a 3-member team is complete until a 4th Pokémon is added.

@@ -46,7 +46,7 @@ class TeamDetail(APIView):
 
     def patch(self, request, pk):
         team = self.get_object(request, pk)
-        serializer = TeamSerializer(team, data=request.data, partial=True)
+        serializer = TeamSerializer(team, data=request.data, partial=True, context={"request": request})
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(TeamSerializer(team).data, status=status.HTTP_200_OK)
@@ -63,21 +63,18 @@ class TeamMemberAdd(APIView):
 
     def post(self, request, pk):
         team = get_object_or_404(Team, pk=pk, user=request.user)
-        # A team holds at most 6 Pokémon.
+        # A team holds at most 6 Pokémon. This count only gives a friendly early message. The real
+        # guarantee is in the database: slots must be 1-6 (TeamMemberSerializer.validate_slot) and each
+        # slot can be used once per team (the unique_slot_per_team constraint), so even two simultaneous
+        # requests cannot create a 7th member; the second one hits the IntegrityError handled below.
         if team.members.count() >= MAX_TEAM_SIZE:
             return Response(
                 {"detail": f"A team can have at most {MAX_TEAM_SIZE} members."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        serializer = TeamMemberSerializer(data=request.data)
+        # The request goes in as context so the roster field accepts only this trainer's own entries.
+        serializer = TeamMemberSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
-
-        roster_entry = serializer.validated_data["roster"]
-        if roster_entry.user_id != request.user.id:
-            return Response(
-                {"detail": "You can only add Pokémon from your own roster."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
 
         try:
             member = serializer.save(team=team)

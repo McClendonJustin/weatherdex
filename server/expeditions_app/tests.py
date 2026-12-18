@@ -278,6 +278,21 @@ class ExpeditionTests(APITestCase):
         theirs = self.make_team(self.other, [self.add_roster(self.other, 25)])
         self.assertEqual(self.create(team=theirs.id, team_source="custom").status_code, 400)
 
+    def test_a_foreign_team_id_looks_exactly_like_one_that_does_not_exist(self):
+        theirs = self.make_team(self.other, [self.add_roster(self.other, 25)])
+        existing = self.make_expedition(self.user)
+        for pk in (theirs.id, 999999):
+            expected = {"team": [f'Invalid pk "{pk}" - object does not exist.']}
+            created = self.create(team=pk, team_source="custom")
+            self.assertEqual(created.status_code, 400)
+            self.assertEqual(created.json(), expected)
+            patched = self.client.patch(f"/api/v1/expeditions/{existing.id}/", {"team": pk, "team_source": "custom"}, format="json")
+            self.assertEqual(patched.status_code, 400)
+            self.assertEqual(patched.json(), expected)
+        existing.refresh_from_db()
+        self.assertIsNone(existing.team)
+        self.assertEqual(Expedition.objects.count(), 1)
+
     def test_an_incomplete_team_is_refused_and_a_complete_one_accepted(self):
         entries = [self.add_roster(self.user, pid) for pid in (1, 4, 7, 25)]
         short = self.make_team(self.user, entries[:3], name="Short")

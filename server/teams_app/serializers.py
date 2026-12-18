@@ -5,9 +5,12 @@ from .models import Team, TeamMember# , TeamType
 from roster_app.models import Roster
 from pokemon_app.serializers import PokemonSummarySerializer
 from expeditions_app.recommender import MAX_TEAM_SIZE, is_team_complete
+from task_api.fields import OwnedPrimaryKeyRelatedField
 
 class TeamMemberSerializer(ModelSerializer):
-    roster = serializers.PrimaryKeyRelatedField(queryset = Roster.objects.all())
+    # Only the requesting trainer's own roster entries are accepted; anyone else's id gets the same
+    # "does not exist" error as an unknown id (see task_api/fields.py).
+    roster = OwnedPrimaryKeyRelatedField(queryset = Roster.objects.all())
     pokedex_id = serializers.IntegerField(source="roster.pokemon_id", read_only=True)
     move_fast_type = serializers.CharField(source="roster.move_fast_type", read_only=True)
     move_charged_type = serializers.CharField(source="roster.move_charged_type", read_only=True)
@@ -58,9 +61,10 @@ class TeamSerializer(ModelSerializer):
             counts[obj.user_id] = Roster.objects.filter(user=obj.user_id).count()
         return is_team_complete(len(obj.members.all()), counts[obj.user_id])
 
-    # Checks the members list sent when creating a team: at most 6, no repeated slot or roster
-    # entry, and every roster entry must belong to the user making the request. (Each item's
-    # slot is already checked to be 1-6 by TeamMemberSerializer.)
+    # Checks the members list sent when creating a team: at most 6, and no repeated slot or roster
+    # entry. (Each item's slot is already checked to be 1-6 by TeamMemberSerializer, and its roster
+    # entry is already known to belong to the requesting trainer, because the field only accepts
+    # their own.)
     def validate_members(self, value):
         if self.instance is not None:
             raise serializers.ValidationError(
@@ -72,9 +76,6 @@ class TeamSerializer(ModelSerializer):
             raise serializers.ValidationError("Each member needs a different slot.")
         if len({m["roster"].id for m in value}) != len(value):
             raise serializers.ValidationError("The same roster entry can't be on a team twice.")
-        user = self.context["request"].user
-        if any(m["roster"].user_id != user.id for m in value):
-            raise serializers.ValidationError("You can only add Pokémon from your own roster.")
         return value
 
     # Creates the team and its members together; if anything fails nothing is saved.
