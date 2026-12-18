@@ -31,10 +31,11 @@ These come from the project's own history. Treat them as leads, not as truth: op
 
 - **What it is:** Weatherdex lets Pokémon GO players keep a roster, build teams (up to 6), and plan "expeditions" (a US city, a local time, up to 7 days out). It looks up the weather, maps it to a Pokémon GO weather condition, and recommends which Pokémon to bring.
 - **Folders:** `server/` is the Django API plus Docker files and `.env.example`. `client/` is the React/Vite app. `utilities/` holds the author's planning notes, not app code, so leave it out of the folder map unless it is committed.
-- **Docker Compose lives in `server/`, not the repo root.** `docker-compose.yml` is the development stack (database, Redis, Django). `docker-compose.prod.yml` is the production stack, which adds Nginx serving the built React app. So local setup starts with `cd server`. The React dev server is started separately from `client/` with npm.
+- **Docker Compose lives in `server/`, not the repo root.** `docker-compose.yml` is the development stack (database, Redis, Django). `docker-compose.prod.yml` is the production stack, which adds Nginx serving the built React app. So local setup starts with `cd server`. The React dev server is started separately from `client/` with npm. The development stack starts Django with `runserver`, which skips `entrypoint.sh`, so local setup must run `migrate` and `loaddata pokemon` by hand. Production's `entrypoint.sh` runs migrations itself.
 - **Environment variables:** the template is `server/.env.example`; the real file is `server/.env`, which is never committed.
-- **External APIs:** Open-Meteo (weather and city geocoding) is called from Django with `requests` and cached in Redis. PokeAPI supplied the Pokémon data through the `import_pokemon` management command, which fills PostgreSQL once; the running app reads from the database. Describe each exactly as the code does it today.
-- **Same origin in production:** Nginx serves the React build and forwards `/api` and `/admin` to Django, so production has no CORS setup.
+- **External APIs:** Open-Meteo (city geocoding and the hourly forecast) is called from Django with `requests` and cached in Redis. PokéAPI is used two ways, both from Django with `requests`: the `import_pokemon` management command copies the Pokémon data into PostgreSQL once (search, roster and recommendations read from the database), and `GET /api/v1/pokemon/<id>/stats/` fetches height and weight live, cached in Redis for 7 days. Neither API needs a key. Describe each exactly as the code does it today.
+- **Same origin in production:** Nginx serves the React build and forwards `/api` and `/admin` to Django, so the site and the API share one address. CORS (`django-cors-headers`, the `CORS_ALLOWED_ORIGINS` variable) is configured in `settings.py` but is never needed in practice, because the Vite dev proxy and production Nginx both keep everything on one address.
+- **Rate limits live in Nginx (production only):** login and register, expedition create and weather refresh, and the Pokémon `stats` route each have a per-IP limit, answered with a JSON 429. Read `server/nginx/default.conf` for the exact numbers.
 - **Tests run inside the container:** `docker compose exec -T backend python manage.py test`.
 - **Login:** token authentication; the browser keeps the token in `localStorage`.
 
@@ -69,6 +70,7 @@ These come from the project's own history. Treat them as leads, not as truth: op
 - **Write short paragraphs and scannable bullets.** Avoid giant walls of text.
 - **Keep jargon grounded:** If you mention a Django or React term (like *migration*, *serializer*, *CORS*, *hook*, or *proxy*), briefly explain it in parentheses or a short phrase the first time if it isn't obvious from context.
 - **Inspect the actual repo first:** Read the real files (`package.json`, `requirements.txt`/`pyproject.toml`, `settings.py`, `urls.py`, `docker-compose.yml`, etc.) before writing a single command. Never guess port numbers, script names, or file paths.
+- **Describe only what a user can actually do on the website.** An API endpoint is not necessarily a button. Before writing a feature into a "what you can do" list, check that a page in `client/src/pages/` or a component really offers it, and label API-only features as such (for example, swapping team slots exists in the API but not in the UI).
 - **Flag unknowns honestly:** If a step or environment variable isn't clear from the code, call it out with a brief `[TODO: verify ...]` note instead of making something up. Every `[TODO]` must be resolved or removed before the README is final; the only placeholders allowed to remain are the live URL and video link.
 - **Verify against safety:** Do not print real secrets or `.env` contents into the README. Read `server/.env.example` for variable names and never open `.env`.
 
@@ -76,7 +78,8 @@ These come from the project's own history. Treat them as leads, not as truth: op
 Before saving or presenting the README, verify:
 - Could someone who hasn't touched this repo in 3 months get it running on the first try using only this file?
 - Does every tech-stack entry explain *what it does here*, not just name-drop the tool?
-- Are all commands and paths verified against the actual files in the project?
+- Are all commands and paths verified against the actual files in the project? Where possible, follow the setup steps in a fresh clone (an isolated Docker project with its own ports and throwaway secrets) before calling it done.
+- Is every feature in the "what you can do" list something the website itself offers?
 - Are all four portal-required items present (description, external APIs, `docker compose up` steps, full environment variable list)?
 - Do the environment variables in the README match `server/.env.example`, with no real values anywhere?
 - Is the only remaining placeholder text the live URL and the video link?

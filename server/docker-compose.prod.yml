@@ -69,9 +69,27 @@ services:
       # Later, for HTTPS (see nginx/default.conf): - "443:443"
     volumes:
       - static_files:/var/www/static:ro
+      # Where Certbot drops the small proof-of-ownership files Let's Encrypt asks for. Nginx serves
+      # this folder at /.well-known/acme-challenge/ (see default.conf). Read-only: Nginx only serves it.
+      - certbot_webroot:/var/www/certbot:ro
     depends_on:
       - backend
+
+  # Certbot gets (and later renews) the free HTTPS certificate from Let's Encrypt. It is behind a
+  # "profile", so `up -d` does NOT start it; it only runs when you ask for it with
+  # `docker compose -f docker-compose.prod.yml run --rm certbot ...` (see the README's HTTPS notes).
+  # It shares two volumes with Nginx: the challenge folder above (read-write here) and the folder
+  # where the finished certificate is stored (/etc/letsencrypt).
+  certbot:
+    image: certbot/certbot
+    profiles: ["certbot"]
+    volumes:
+      - certbot_webroot:/var/www/certbot
+      - letsencrypt:/etc/letsencrypt
 
 volumes:
   pgdata:
   static_files:
+  # Challenge files for Let's Encrypt (temporary) and the certificate itself (must survive rebuilds).
+  certbot_webroot:
+  letsencrypt:
