@@ -8,7 +8,9 @@ import { btn } from '../lib/styles'
 // by itself and the rest of the page never waits for it. If the lookup fails the link still works and
 // just shows the number.
 function Neighbor({ id, direction }) {
-  const { data: pokemon } = useGet(`/v1/pokemon/${id}/`)
+  // cache: true shares the remembered answer with the details page, so a Pokémon you have already
+  // opened (or walked past) isn't requested again.
+  const { data: pokemon } = useGet(`/v1/pokemon/${id}/`, undefined, { cache: true })
   const previous = direction === 'previous'
   const name = pokemon?.name
   return (

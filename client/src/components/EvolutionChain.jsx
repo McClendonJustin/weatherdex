@@ -1,5 +1,6 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router'
-import useGet from '../hooks/useGet'
+import useGet, { remember } from '../hooks/useGet'
 
 // A small right-pointing arrow drawn between a Pokémon and the one it evolves into.
 function Arrow() {
@@ -34,8 +35,15 @@ function Member({ member, current }) {
 // Nothing is shown while loading, when the Pokémon doesn't evolve (the list is empty) or if the lookup
 // fails: the rest of the page doesn't depend on it. Used by pages/PokemonDetail.jsx.
 export default function EvolutionChain({ id }) {
-  const { data } = useGet(`/v1/pokemon/${id}/evolutions/`)
+  // cache + keepPrevious: moving within a family keeps the row on screen and, below, reuses the answer.
+  const { data } = useGet(`/v1/pokemon/${id}/evolutions/`, undefined, { keepPrevious: true, cache: true })
   const family = data?.evolutions
+
+  // Every member of a family gets this same answer, so save it for all of them. Going from Bulbasaur to
+  // Ivysaur to Venusaur then makes one /evolutions/ request in total, not three.
+  useEffect(() => {
+    family?.forEach((member) => remember(`/v1/pokemon/${member.pokedex_id}/evolutions/`, data))
+  }, [data, family])
   if (!family || family.length === 0) return null
 
   return (

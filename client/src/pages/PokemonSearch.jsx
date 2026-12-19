@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import ErrorMessage from '../components/ErrorMessage'
 import Spinner from '../components/Spinner'
@@ -49,12 +50,21 @@ export default function PokemonSearch() {
   const [searchParams] = useSearchParams()
   const q = (searchParams.get('q') || '').trim()
   const page = Math.max(1, Number(searchParams.get('page')) || 1)
-  const { data, error, loading } = useGet('/v1/pokemon/', { search: q, page })
+  // keepPrevious: the current results stay on screen (dimmed) while the next page loads, so paging
+  // doesn't swap the whole page for a spinner.
+  const { data, error, loading } = useGet('/v1/pokemon/', { search: q, page }, { keepPrevious: true })
+
+  // Back to the top when the page or the search changes (the old content stays on screen now, so the
+  // browser no longer ends up at the top by itself).
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [q, page])
 
   // Builds the address of another page of the same search.
   const pageLink = (n) => `/pokemon?q=${encodeURIComponent(q)}&page=${n}`
 
-  if (loading) return <Spinner />
+  // The spinner is only for the very first load, when there is nothing to show yet.
+  if (loading && !data) return <Spinner />
 
   if (error) {
     const pastEnd = error.response?.status === 404
@@ -75,7 +85,7 @@ export default function PokemonSearch() {
   const pages = Math.max(1, Math.ceil(data.count / PAGE_SIZE))
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8">
+    <main className={`mx-auto max-w-6xl px-4 py-8 transition-opacity ${loading ? 'opacity-50' : ''}`} aria-busy={loading}>
       {data.count > 0 ? (
         <>
           <h1 className="text-2xl font-extrabold">{q ? `Results for “${q}”` : 'Pokédex'}</h1>

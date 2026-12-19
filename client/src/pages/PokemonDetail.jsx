@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useAuth } from '../auth/useAuth'
 import ErrorMessage from '../components/ErrorMessage'
@@ -48,10 +49,18 @@ export default function PokemonDetail() {
   const { user } = useAuth()
   const [searchParams] = useSearchParams()
   const rosterId = Number(searchParams.get('roster')) || null
-  const { data: pokemon, error, loading } = useGet(`/v1/pokemon/${id}/`)
-  const { data: stats, error: statsError, loading: statsLoading } = useGet(`/v1/pokemon/${id}/stats/`)
+  // Pokémon never change, so cache: true remembers each answer for the visit (going back to one you
+  // have seen makes no request), and keepPrevious keeps the page up, dimmed, while the next one loads.
+  const { data: pokemon, error, loading } = useGet(`/v1/pokemon/${id}/`, undefined, { keepPrevious: true, cache: true })
+  const { data: stats, error: statsError, loading: statsLoading } = useGet(`/v1/pokemon/${id}/stats/`, undefined, { cache: true })
 
-  if (loading) return <Spinner />
+  // Back to the top when another Pokémon is opened (the old page now stays on screen while it loads).
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [id])
+
+  // The spinner is only for the very first load, when there is nothing to show yet.
+  if (loading && !pokemon) return <Spinner />
 
   if (error) {
     const notFound = error.response?.status === 404
@@ -71,7 +80,7 @@ export default function PokemonDetail() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
+    <main className={`mx-auto max-w-5xl px-4 py-8 transition-opacity ${loading ? 'opacity-50' : ''}`} aria-busy={loading}>
       <PokemonNav id={pokemon.pokedex_id} />
       <div className="grid gap-8 md:grid-cols-[minmax(0,320px)_1fr]">
         <div className="rounded-3xl bg-gradient-to-b from-sky-50 to-white p-6 ring-1 ring-slate-200">
@@ -103,7 +112,9 @@ export default function PokemonDetail() {
         </div>
       </div>
 
-      {user && <RosterPanel pokemon={pokemon} rosterId={rosterId} />}
+      {/* key: a fresh panel for each Pokémon, so move types and messages from the last one don't carry over
+          now that the page is no longer replaced by a spinner between Pokémon. */}
+      {user && <RosterPanel key={pokemon.pokedex_id} pokemon={pokemon} rosterId={rosterId} />}
     </main>
   )
 }
