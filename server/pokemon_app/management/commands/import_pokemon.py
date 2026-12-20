@@ -26,7 +26,8 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         session = requests.Session()
-        session.headers["User-Agent"] = "poke-planner-school-project"
+        # Tells PokéAPI who is calling (they ask callers to identify themselves); it shows in their logs.
+        session.headers["User-Agent"] = "weatherdex-pokemon-importer"
 
         species_list = self.get_json(session, f"{POKEAPI}/pokemon-species?limit=2000")["results"]
         # Each entry's url ends with its Pokédex number, e.g. ".../pokemon-species/25/".

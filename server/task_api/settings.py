@@ -33,7 +33,7 @@ if not SECRET_KEY:
 DEBUG = os.environ.get("DEBUG") == "True"
 
 # The host names this server answers to, comma separated in the ALLOWED_HOSTS environment
-# variable (e.g. "pokeplanner.example.com,localhost"). Defaults to local development only.
+# variable (e.g. "weatherdex.example.com,localhost"). Defaults to local development only.
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
@@ -153,7 +153,9 @@ if REDIS_URL:
         'default': {
             'BACKEND': 'django.core.cache.backends.redis.RedisCache',
             'LOCATION': REDIS_URL,
-            'KEY_PREFIX': 'pokeplanner',
+            # Django puts this in front of every cache key (so Redis shows "weatherdex:1:pokeapi:pokemon:25").
+            # Changing it just starts a fresh, empty cache; the old entries expire on their own.
+            'KEY_PREFIX': 'weatherdex',
             'OPTIONS': {
                 'socket_connect_timeout': 1,
                 'socket_timeout': 1,
