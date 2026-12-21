@@ -60,29 +60,34 @@ export default function Header() {
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
         <Link to="/" className="text-xl font-extrabold tracking-tight text-sky-700">
-          ☁️⚡ Weatherdex
+          ⛈️ Weatherdex
         </Link>
 
-        {user && (
-          <nav className="flex items-center gap-1">
-            <NavItem to="/">Home</NavItem>
-            <NavItem to="/roster">Roster</NavItem>
-            <NavItem to="/teams">Teams</NavItem>
-            <NavItem to="/expeditions">Expeditions</NavItem>
-          </nav>
-        )}
+        {/* The page links (signed-in only) and the Boosts button share one row with the same small gap, so
+            Boosts sits as far from Expeditions as the links sit from each other. Boosts is a button, not a
+            page link, which is why it stays outside the <nav>. */}
+        <div className="flex flex-wrap items-center gap-1">
+          {user && (
+            <nav className="flex items-center gap-1">
+              <NavItem to="/">Home</NavItem>
+              <NavItem to="/roster">Roster</NavItem>
+              <NavItem to="/teams">Teams</NavItem>
+              <NavItem to="/expeditions">Expeditions</NavItem>
+            </nav>
+          )}
 
-        {/* Opens the weather-boosts chart. Shown to everyone, since the chart is public information. */}
-        <button
-          type="button"
-          onClick={() => setBoostsOpen(true)}
-          aria-label="Weather boost chart"
-          title="Which types each weather boosts"
-          className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-        >
-          ⚡ Boosts
-        </button>
-        <WeatherBoostsModal open={boostsOpen} onClose={() => setBoostsOpen(false)} />
+          {/* Opens the weather-boosts chart. Shown to everyone, since the chart is public information. */}
+          <button
+            type="button"
+            onClick={() => setBoostsOpen(true)}
+            aria-label="Weather boost chart"
+            title="Which types each weather boosts"
+            className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+          >
+            ⚡ Boosts
+          </button>
+          <WeatherBoostsModal open={boostsOpen} onClose={() => setBoostsOpen(false)} />
+        </div>
 
         <form onSubmit={onSearch} role="search" className="order-last flex w-full gap-2 md:order-none md:ml-auto md:w-80">
           <label className="sr-only" htmlFor="header-search">Search Pokémon</label>
@@ -99,13 +104,21 @@ export default function Header() {
 
         {user ? (
           <details ref={menuRef} className="relative">
-            <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full bg-slate-100 py-1 pl-1 pr-3 text-sm font-semibold text-slate-700 hover:bg-slate-200">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-sky-600 text-xs text-white">
-                {user.trainer_name[0].toUpperCase()}
-              </span>
-              {user.trainer_name}
+            {/* Only the trainer's initial is shown: a trainer name can be up to 50 characters with no spaces, which
+                would not fit in the header. The full name is in the menu below and in the tooltip. */}
+            <summary
+              aria-label={`Account menu for ${user.trainer_name}`}
+              title={user.trainer_name}
+              className="grid h-9 w-9 cursor-pointer list-none place-items-center rounded-full bg-sky-600 text-sm font-semibold text-white hover:bg-sky-700"
+            >
+              {user.trainer_name[0].toUpperCase()}
             </summary>
             <div className="absolute right-0 mt-2 w-44 overflow-hidden rounded-xl bg-white text-sm shadow-lg ring-1 ring-slate-200">
+              {/* truncate keeps a very long name on one line inside the menu. */}
+              <div className="border-b border-slate-100 px-4 py-2">
+                <p className="text-xs text-slate-500">Signed in as</p>
+                <p className="truncate font-semibold text-slate-800">{user.trainer_name}</p>
+              </div>
               <Link to="/profile" onClick={closeMenu} className="block px-4 py-2 hover:bg-slate-50">
                 Profile
               </Link>
