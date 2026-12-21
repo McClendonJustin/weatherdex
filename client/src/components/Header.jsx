@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router'
 import { useAuth } from '../auth/useAuth'
 import { btn, inputCls } from '../lib/styles'
 import { pokedexNumberFromQuery } from '../lib/pokedex'
+import WeatherBoostsModal from './WeatherBoostsModal'
 
 // One top-bar link; NavLink tells us whether its page is the current one so we can highlight it.
 function NavItem({ to, children }) {
@@ -26,6 +27,8 @@ export default function Header() {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
   const menuRef = useRef(null)
+  // Whether the weather-boosts chart pop-up (WeatherBoostsModal) is showing.
+  const [boostsOpen, setBoostsOpen] = useState(false)
 
   // A Pokédex number (1 to 1025) goes straight to that Pokémon's page. Anything else sends the user to
   // /pokemon?q=..., which the search page reads. Either way the box is emptied once the search has
@@ -68,6 +71,18 @@ export default function Header() {
             <NavItem to="/expeditions">Expeditions</NavItem>
           </nav>
         )}
+
+        {/* Opens the weather-boosts chart. Shown to everyone, since the chart is public information. */}
+        <button
+          type="button"
+          onClick={() => setBoostsOpen(true)}
+          aria-label="Weather boost chart"
+          title="Which types each weather boosts"
+          className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+        >
+          ⚡ Boosts
+        </button>
+        <WeatherBoostsModal open={boostsOpen} onClose={() => setBoostsOpen(false)} />
 
         <form onSubmit={onSearch} role="search" className="order-last flex w-full gap-2 md:order-none md:ml-auto md:w-80">
           <label className="sr-only" htmlFor="header-search">Search Pokémon</label>
