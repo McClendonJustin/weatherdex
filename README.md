@@ -11,7 +11,22 @@ best team by hand for every outing is tedious. This is a personal project for Co
 engineering program.
 
 - **Live site:** https://weatherdex.duckdns.org
-- **Video presentation:** [VIDEO LINK: add the hosted presentation URL]
+- **Video presentation:** https://drive.google.com/file/d/1ksRrvly_3wdGY7mg68bVgFYuE5XtLgYS/view?usp=drive_link
+
+## Documentation
+
+This README covers what the app does, how to run it and how to deploy it. The rest of the
+documentation goes deeper:
+
+| Document | What it covers |
+|---|---|
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | The big picture: system diagram, what talks to what, design choices |
+| [`docs/AUTHENTICATION.md`](docs/AUTHENTICATION.md) | The sign-in flow, tokens, ownership rules, what it touches, and its known limits |
+| [`docs/TESTING.md`](docs/TESTING.md) | The 141 backend tests, how to run them, and what isn't covered |
+| [`server/README.md`](server/README.md) | The Django apps, data model and how a request is handled |
+| [`server/API.md`](server/API.md) | Every endpoint with request and response shapes |
+| [`server/EXTERNAL_SERVICES.md`](server/EXTERNAL_SERVICES.md) | Open-Meteo, PokéAPI, the Redis cache and what happens when they fail |
+| [`client/README.md`](client/README.md) | The React app: routes, data hooks and browser state |
 
 ## What you can do
 
